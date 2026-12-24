@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Canto contínuo · Primeiros passos</title>
+<title>Canto Contínuo · Teste e instalação no Affinity</title>
 <style>
 *{box-sizing:border-box}
 html{background:#f3f4ef;color:#153832;font:16px/1.48 -apple-system,BlinkMacSystemFont,Inter,"Helvetica Neue",Arial,sans-serif}
@@ -69,28 +69,39 @@ button{touch-action:manipulation}
  .actions button{font-size:13px;padding:8px 7px}
 }
 @media(max-width:370px){.actions{display:grid;grid-template-columns:1fr 1fr}#save{margin-left:0;grid-column:1 / -1}}
+.quick{display:flex;align-items:center;gap:6px;margin:12px 0 0;flex-wrap:wrap}
+.quick button{padding:6px 12px;line-height:1.25;border:1px solid #c9d4cc;border-radius:9px;font-size:14px;background:white;color:#18483f}
+.quick button:hover{background:#f0f5ef}
+.quick button[aria-pressed=true]{background:#153c39;color:#fefff5;border-color:#153c39}
+.quick button[aria-pressed=true]{box-shadow:inset 0 -3px #8abb70}
+.intro{margin:18px 0 0;font-size:17px;max-width:70ch;letter-spacing:-.2px}
+.grid{margin-top:20px}
+@media(max-width:450px){.lab>.buttons{margin:10px;display:grid;grid-template-columns:1fr 1fr}.intro{font-size:16px}.quick button{font-size:13px;padding:7px 9px}}
 </style>
 <main>
-<header><div><svg width="31" height="33" viewBox="0 0 228 240" aria-hidden="true"><path id="logo" fill="#153c39"/></svg><h1>Canto contínuo</h1></div><span class="meta">Affinity 3.3.4 &nbsp; / &nbsp; Mac &nbsp; · &nbsp; Beta 0.2.0</span></header>
+<header><div><svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true"><path id="logo" fill="#153c39"/><g transform="rotate(45 50 50)"><path d="M34.5 36H65.5L73 58.5C63 65 56.5 74.5 51.5 88V61.81A6 6 0 1 0 48.5 61.81V88C43.5 74.5 37 65 27 58.5Z" fill="#FEFFF5"/><path d="M34.5 31V22C34.5 15 37 12.5 44 12.5H56C63 12.5 65.5 15 65.5 22V31Z" fill="#C9F98D"/></g></svg><h1>Canto Contínuo</h1></div><span class="meta">Affinity 3.3.4 &nbsp; / &nbsp; Mac &nbsp; · &nbsp; Beta 0.2.0</span></header>
+<p class="intro">Em que ponto a reta começa a virar curva? No ícone, alterne entre <strong>0%</strong> e <strong>60%</strong> sem mexer no raio. Acompanhe a borda de cima, do centro até o canto direito.</p>
 <div class="grid">
 <figure>
 <section class="lab" aria-label="Prévia do desenho">
 <div class="buttons" role="group" aria-label="Exemplo">
-<button data-fig="0" aria-pressed="true">Letra E</button>
-<button data-fig="1" aria-pressed="false">Retângulo</button>
-<button data-fig="2" aria-pressed="false">Folha</button>
+<button data-fig="0" aria-pressed="true">Ícone</button>
+<button data-fig="1" aria-pressed="false">Letra E</button>
+<button data-fig="2" aria-pressed="false">Retângulo</button>
+<button data-fig="3" aria-pressed="false">Folha</button>
 </div>
 <div class="plot" id="plot">
-<svg xmlns="http://www.w3.org/2000/svg" id="art" role="img" aria-label="Resultado da suavização"><path id="mark" fill="#153c39"/><path id="original" fill="none" stroke="#2472cc" stroke-opacity=".65" stroke-dasharray="3 3" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" id="art" role="img" aria-label="Resultado da suavização"><path id="mark" fill="#153c39"/><g id="pena"><g transform="rotate(45 50 50)"><path d="M34.5 36H65.5L73 58.5C63 65 56.5 74.5 51.5 88V61.81A6 6 0 1 0 48.5 61.81V88C43.5 74.5 37 65 27 58.5Z" fill="#FEFFF5"/><path d="M34.5 31V22C34.5 15 37 12.5 44 12.5H56C63 12.5 65.5 15 65.5 22V31Z" fill="#C9F98D"/></g></g><path id="original" fill="none" stroke="#2472cc" stroke-opacity=".65" stroke-dasharray="3 3" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
 <div class="nodes" id="points" role="group" aria-label="Cantos disponíveis"></div>
 </div>
 <p id="hint" role="status"></p>
 <div class="controls">
 <div class="buttons" role="group" aria-label="Quais cantos">
-<button id="all" aria-pressed="false">Todos</button><button id="some" aria-pressed="true">Por nó</button>
+<button id="all" aria-pressed="true">Todos</button><button id="some" aria-pressed="false">Por nó</button>
 </div>
-<label><span>Raio <output id="nr" for="r">14 px</output></span><input type="range" id="r" min="0" max="70" step="1" value="14"></label>
+<label><span>Raio <output id="nr" for="r">26 px</output></span><input type="range" id="r" min="0" max="70" step="1" value="26"></label>
 <label><span>Suavização <output id="ns" for="s">60%</output></span><input type="range" id="s" min="0" max="100" step="1" value="60"></label>
+<div class="quick" role="group" aria-label="Comparar a suavização mantendo o raio"><button id="arc" aria-pressed="false">Circular · 0%</button><button id="smooth" aria-pressed="true">Contínuo · 60%</button></div>
 <div class="actions">
 <button id="compare" aria-pressed="false" aria-controls="plot">Ver original</button>
 <button id="reset">Restaurar</button>
@@ -98,7 +109,7 @@ button{touch-action:manipulation}
 </div>
 </div>
 </section>
-<figcaption>Clique nos pontos para escolher os cantos. Compare 0% e 60% de suavização. <strong>Salvar SVG</strong> exporta só a forma exibida, sem os pontos azuis. No Affinity, escolha os nós antes de executar o script.</figcaption>
+<figcaption>Em <strong>Por nó</strong>, clique nos pontos para escolher os cantos. <strong>Ver original</strong> mostra a forma antes de arredondar. <strong>Salvar SVG</strong> exporta o desenho visível, sem as guias. No Affinity, selecione os nós antes de executar o script.</figcaption>
 </figure>
 <section class="right">
 <h2>Adicionar ao Affinity</h2>
@@ -108,7 +119,7 @@ button{touch-action:manipulation}
 <li><strong>Copie o código</strong><p>O botão copia apenas o texto do script. Você pode revisá-lo no fim da página.</p>
 <button id="copy">Copiar código</button><p id="msg" role="status"></p></li>
 <li><strong>Salve na biblioteca</strong><p>Abra Janela › Scripts › Editor de scripts. Escolha Novo script, cole com <kbd>⌘ V</kbd> e use Salvar como. Dê o nome <strong>Canto contínuo</strong> e a descrição “Suavizar os cantos selecionados”. Deixe “Executar como módulo” desativado.</p></li>
-<li><strong>Faça o primeiro teste</strong><p>Abra <strong>Treino.svg</strong> no Affinity. Selecione a letra E com a ferramenta Mover. Em Janela › Scripts › Biblioteca de scripts, execute Canto contínuo. Comece com <strong>14 px e 60%</strong>. Se o Affinity pedir confiança, revise o código antes de confirmar.</p></li>
+<li><strong>Faça o primeiro teste</strong><p>Abra <strong>Treino.svg</strong> no Affinity. Selecione a letra E com a ferramenta Mover. Em Janela › Scripts › Biblioteca de scripts, execute Canto contínuo. Experimente um raio de <strong>14</strong> e suavização de <strong>60%</strong>. Confira se a unidade do documento é px ou pt. Se o Affinity pedir confiança, revise o código antes de confirmar.</p></li>
 </ol>
 </section></div>
 <details open><summary>Como escolher só alguns cantos</summary>
@@ -118,7 +129,7 @@ button{touch-action:manipulation}
 <p>O raio define o tamanho do canto. A suavização controla a entrada e a saída da curva. Comece com 60% e mexa primeiro no raio. Em curvas, o raio é uma referência local. Se o espaço for pequeno, a ferramenta tenta limitar o raio e exibe o valor em pixels.</p></details>
 <details><summary>Como voltar ao original</summary><p>Cancelar descarta a prévia. Ao confirmar, o script tenta criar uma cópia vetorial e ocultar o original, na mesma pilha de camadas. Use <kbd>⌘ Z</kbd> para desfazer a operação. Para retornar mais tarde, oculte a cópia e torne o original visível novamente. Recomece pelo original se quiser mudar o raio. O resultado é uma curva editável e os controles não ficam vinculados ao desenho.</p></details>
 <details><summary>Compatibilidade e limites desta beta</summary>
-<p>Esta versão foi preparada para o Affinity 3.3.4 no Mac. O cálculo das curvas foi testado fora do programa. A prévia, as camadas e o comando Desfazer ainda precisam ser validados no Affinity. Antes de usar em um trabalho, confirme no seu Mac o posicionamento, o preenchimento e o resultado de desfazer.</p>
+<p>A prévia foi conferida no Affinity 3.3.4 para macOS, na letra E inteira e em dois nós selecionados. O exemplo do ícone usa uma malha própria. Os 60% são uma escolha para esta comparação. Antes de usar em um trabalho, confirme no seu Mac o posicionamento, o preenchimento e o resultado de desfazer.</p>
 <p>Use vetores simples, sem máscaras, efeitos ou múltiplos preenchimentos. Textos precisam ser convertidos em curvas numa cópia. As formas dentro de grupos devem ser selecionadas individualmente. O script tenta ignorar formas incompatíveis e nós sem quina. Ele não é um efeito vivo. A referência de 60% é visual e a construção geométrica é própria.</p>
 <p>Trechos curtos, curvas muito fechadas, interseções, nós coincidentes ou letras com muitas contraformas podem exigir um raio menor. A verificação de sobreposições é aproximada. Revise a prévia, principalmente com degradês, traços especiais e formas dentro de pranchetas. Se aparecer um erro, confira o log do Editor de scripts.</p></details>
 <details id="source"><summary>Ver ou copiar o código manualmente</summary><p>Clique no texto, use <kbd>⌘ A</kbd> e <kbd>⌘ C</kbd>. O mesmo texto está no arquivo <strong>Canto-Continuo.js</strong>.</p>
@@ -1026,6 +1037,7 @@ function desenhosDeTreino(motor){
     const closed=v=>v.map((p,i)=>motor.line(p,v[(i+1)%v.length]));
     const leaf=[[[0,0],[0,100],[100,200],[200,200]],[[200,200],[200,100],[100,0],[0,0]]];
     return [
+      {name:'Ícone',raw:closed([[0,0],[100,0],[100,100],[0,100]]),w:100,h:100,ids:[0,1,2,3],adv:false,icone:true},
       {name:'Letra E',raw:closed(points),w:228,h:240,ids:[0,3,4,7,8,11],adv:false},
       {name:'Retângulo',raw:closed(rect),w:280,h:170,ids:[0,2],adv:false},
       {name:'Folha',raw:leaf,w:200,h:200,ids:[0],adv:true}
@@ -1050,15 +1062,19 @@ function render(){
  const curves=!comparing&&result.paths?result.paths[0].cubics:f.raw;
  $('compare').setAttribute('aria-pressed',String(comparing));
  $('compare').textContent=comparing?'Ver ajuste':'Ver original';
- $('points').hidden=comparing;
- $('original').style.display=comparing?'none':'';
+ const semGuias=comparing||(f.icone&&all);
+ $('points').hidden=!!semGuias;
+ $('original').style.display=semGuias?'none':'';
+ $('pena').style.display=f.icone?'':'none';
+ $('arc').setAttribute('aria-pressed',String(!comparing&&s===0));
+ $('smooth').setAttribute('aria-pressed',String(!comparing&&s===60));
  $('art').setAttribute('aria-label',f.name+(comparing?' original':' com os ajustes atuais'));
  $('nr').textContent=r+' px';$('ns').textContent=s+'%';
  $('all').setAttribute('aria-pressed',String(all));
  $('some').setAttribute('aria-pressed',String(!all));
  picks.forEach((b,i)=>b.setAttribute('aria-pressed',String(selected===i)));
  $('mark').setAttribute('d',vetorSVG(motor,curves));
- $('mark').setAttribute('fill',['#153c39','#494c99','#946027'][selected]);
+ $('mark').setAttribute('fill',['#153c39','#153c39','#494c99','#946027'][selected]);
  $('original').setAttribute('d',vetorSVG(motor,f.raw));
  const w=$('plot').clientWidth,h=$('plot').clientHeight;
  const scale=Math.min((w-48)/f.w,(h-48)/f.h);
@@ -1074,8 +1090,19 @@ function render(){
    !result.count?'Sem ajuste seguro. Experimente um raio menor.':
    result.count+' de '+f.raw.length+' cantos'+limited;
 }
+function inicio(f){
+ all=!!f.icone;
+ f.ids=presets[selected].slice();
+ $('r').value=f.icone?'26':'14'; $('s').value='60';
+}
 function change(index){
+ if($('points').children.length){
+  figs[selected].estado={r:$('r').value,s:$('s').value,all};
+ }
  selected=index;comparing=false;
+ const ultimo=figs[index].estado;
+ if(ultimo){$('r').value=ultimo.r;$('s').value=ultimo.s;all=ultimo.all}
+ else inicio(figs[index]);
  $('points').replaceChildren();
  const f=figs[index];
  f.raw.forEach((x,k)=>{
@@ -1100,26 +1127,27 @@ $('copy').onclick=async()=>{
  $('msg').textContent=success?'Copiado. Agora cole no Editor de scripts.':'Código selecionado no fim da página. Pressione ⌘ C.';
  if(!success)$('source').scrollIntoView({block:'center'});
 };
-$('logo').setAttribute('d',vetorSVG(motor,motor.solve([motor.prepare(figs[0].raw,true,new Set(figs[0].ids))],14,.6,false).paths[0].cubics));
+$('logo').setAttribute('d',vetorSVG(motor,motor.solve([motor.prepare(figs[0].raw,true,null)],26,.6,false).paths[0].cubics));
 picks.forEach((b,i)=>b.onclick=()=>change(i));
 function showAdjustment(){comparing=false;render()}
 $('all').onclick=()=>{all=true;showAdjustment()};
 $('some').onclick=()=>{all=false;showAdjustment()};
 $('s').oninput=showAdjustment;$('r').oninput=showAdjustment;
 $('compare').onclick=()=>{comparing=!comparing;render()};
+$('arc').onclick=()=>{$('s').value='0';showAdjustment()};
+$('smooth').onclick=()=>{$('s').value='60';showAdjustment()};
 $('reset').onclick=()=>{
- figs[selected].ids=presets[selected].slice();
- $('r').value='14';$('s').value='60';all=false;showAdjustment();
+ inicio(figs[selected]);showAdjustment();
 };
 function exportarSVG(){
  const f=figs[selected],mark=$('mark');
  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+f.w+'" height="'+f.h+
    '" viewBox="0 0 '+f.w+' '+f.h+'"><path fill="'+mark.getAttribute('fill')+
-   '" d="'+mark.getAttribute('d')+'"/></svg>';
+   '" d="'+mark.getAttribute('d')+'"/>'+(f.icone?$('pena').innerHTML:'')+'</svg>';
  const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
  const link=document.createElement('a');
  link.href=url;
- link.download='canto-continuo-'+['letra-e','retangulo','folha'][selected]+
+ link.download='canto-continuo-'+['icone','letra-e','retangulo','folha'][selected]+
    (comparing||mark.getAttribute('d')===$('original').getAttribute('d')?'-original':'')+'.svg';
  document.body.appendChild(link);
  link.click();link.remove();

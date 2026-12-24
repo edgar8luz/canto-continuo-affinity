@@ -20,7 +20,7 @@ function trecho(texto, inicio, fim) {
 const motor = trecho(script, 'function motorDeCantos()', 'const engine=motorDeCantos()');
 const m = vm.runInNewContext(motor + '\nmotorDeCantos()', { Math });
 const formas = trecho(guia, 'function desenhosDeTreino(', 'function vetorSVG(');
-const [letra, retangulo, folha] = vm.runInNewContext(formas + '\ndesenhosDeTreino(m)', { m });
+const [icone, letra, retangulo, folha] = vm.runInNewContext(formas + '\ndesenhosDeTreino(m)', { m });
 function aplicar(forma, ids = null, raio = 14, suave = .6, curvas = false) {
     return m.solve([m.prepare(forma.raw, true, ids)], raio, suave, curvas);
 }
@@ -130,8 +130,26 @@ test('uma seleção parcial não reconhecida nunca ativa o ajuste da forma intei
     assert.equal(selecionar(item({ itemCount: 1, getItem: () => valido }))[0], valido);
 });
 
+test('a ilustração do ícone usa os contornos do script e as medidas do detalhe', () => {
+    const desenho = read('Comparacao.svg');
+    const detalhe = read('Detalhe.svg');
+    const ponto = p => p.map(x => Number(x.toFixed(5))).join(' ');
+    for (const s of [0, .6]) {
+        const resultado = aplicar(icone, null, 26, s);
+        assert.equal(resultado.count, 4);
+        assert.equal(resultado.actual, 26);
+        const curvas = resultado.paths[0].cubics;
+        const d = 'M' + ponto(curvas[0][0]) + curvas.map(c => m.straight(c)
+            ? 'L' + ponto(c[3]) : 'C' + c.slice(1).map(ponto).join(' ')).join('') + 'Z';
+        assert.ok(desenho.includes('d="' + d + '" fill="#153C39"'));
+        const distancia = 100 - curvas[0][3][0];
+        const medida = distancia.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+        assert.ok(detalhe.includes('>' + medida + ' px</text>'));
+    }
+});
+
 // Verifica as ações da página em uma simulação mínima de DOM e de download.
-test('a demonstração compara, restaura e exporta os três exemplos em SVG', async () => {
+test('a demonstração compara, restaura e exporta os quatro exemplos em SVG', async () => {
     let arquivo, nome;
     const elemento = () => ({
         attrs: {}, children: [], style: {},
@@ -143,7 +161,9 @@ test('a demonstração compara, restaura e exporta os três exemplos em SVG', as
         remove() {}
     });
     const campos = Object.fromEntries([...guia.matchAll(/ id="([^"]+)"/g)].map(x => [x[1], elemento()]));
-    const exemplos = [elemento(), elemento(), elemento()];
+    const exemplos = [...guia.matchAll(/<button data-fig="(\d+)"/g)].map(() => elemento());
+    assert.equal(exemplos.length, 4);
+    campos.pena.innerHTML = guia.match(/<g id="pena">(.*?)<\/g><path id="original"/)[1];
     campos.r.value = '14';
     campos.s.value = '60';
     campos.plot.clientWidth = 460;
@@ -157,7 +177,22 @@ test('a demonstração compara, restaura e exporta os três exemplos em SVG', as
         document, Blob, URL, Math, setTimeout: f => f(), window: { addEventListener() {} }
     });
     const forma = () => campos.mark.getAttribute('d');
-    for (const [i, qtd] of [12, 4, 2].entries()) {
+    assert.equal(campos.r.value, '26');
+    assert.equal(campos.points.hidden, true);
+    const suave = forma();
+    campos.arc.onclick();
+    const circular = forma();
+    assert.notEqual(suave, circular);
+    assert.equal(campos.r.value, '26');
+    assert.equal(campos.s.value, '0');
+    campos.smooth.onclick();
+    assert.equal(campos.s.value, '60');
+    assert.equal(forma(), suave);
+    campos.some.onclick();
+    assert.equal(campos.points.hidden, false);
+    campos.reset.onclick();
+    assert.equal(campos.points.hidden, true);
+    for (const [i, qtd] of [4, 12, 4, 2].entries()) {
         exemplos[i].onclick();
         assert.equal(campos.points.children.length, qtd);
         const inicial = forma();
@@ -183,7 +218,9 @@ test('a demonstração compara, restaura e exporta os três exemplos em SVG', as
         campos.save.onclick();
         const texto = await arquivo.text();
         assert.equal(arquivo.type, 'image/svg+xml;charset=utf-8');
-        assert.equal((texto.match(/<path /g) || []).length, 1);
+        assert.equal((texto.match(/<path /g) || []).length, i === 0 ? 3 : 1);
+        assert.equal(texto.includes(campos.pena.innerHTML), i === 0);
+        assert.equal(campos.pena.style.display, i === 0 ? '' : 'none');
         assert.ok(texto.includes('d="' + inicial + '"'));
         assert.doesNotMatch(texto, /NaN|Infinity|stroke|<script|<button/);
     }
