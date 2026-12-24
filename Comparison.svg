@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="635" viewBox="0 0 1500 635" role="img" aria-labelledby="titulo desc" xml:lang="en">
+<title id="titulo">One icon, two corner profiles</title>
+<desc id="desc">A pen nib on its construction grid and two 100 by 100 px icons with a 26 px radius. Only the smoothing of the green background changes.</desc>
+<rect x="0" y="0" width="1500" height="635" fill="#F3F4ED"/>
+<g transform="translate(90 94) scale(3.6)" >
+<path d="M0 -5V105M-5 0H105M10 -5V105M-5 10H105M20 -5V105M-5 20H105M30 -5V105M-5 30H105M40 -5V105M-5 40H105M50 -5V105M-5 50H105M60 -5V105M-5 60H105M70 -5V105M-5 70H105M80 -5V105M-5 80H105M90 -5V105M-5 90H105M100 -5V105M-5 100H105" stroke="#B7CDC1" stroke-width="0.22" fill="none" />
+<circle cx="50" cy="50" r="12" fill="none" stroke="#719088" stroke-width="0.26" />
+<circle cx="50" cy="50" r="23" fill="none" stroke="#719088" stroke-width="0.26" />
+<circle cx="50" cy="50" r="38" fill="none" stroke="#719088" stroke-width="0.26" />
+<circle cx="50" cy="50" r="50" fill="none" stroke="#719088" stroke-width="0.26" />
+<path d="M-3 -3L103 103M103 -3L-3 103M50 -6V106M-6 50H106" stroke="#78968D" stroke-width="0.32" fill="none" />
+<path d="M0 0H100V100H0ZM10 10H90V90H10Z" stroke="#93AAA0" stroke-width="0.28" fill="none" />
+<path d="M-2.4 0h4.8M0 -2.4v4.8M-2.4 100h4.8M0 97.6v4.8M97.6 0h4.8M100 -2.4v4.8M97.6 100h4.8M100 97.6v4.8" stroke="#4D685E" stroke-width="0.45" fill="none" />
+<g transform="rotate(45 50 50)" >
+<path d="M34.5 5V72M65.5 5V72M25 36H75M20 58.5H80M30 31H70" stroke="#2367DC" stroke-width="0.23" fill="none" stroke-dasharray="1.1 1.2"/>
+<circle cx="50" cy="56" r="6" fill="none" stroke="#2367DC" stroke-width="0.25" />
+
+</g>
+<path d="M39.11677 0L60.88323 0C68.56951 0 77.41367 0 84.84906 3.78852C89.74128 6.28123 93.71877 10.25872 96.21148 15.15094C100 22.58633 100 31.43049 100 39.11677L100 60.88323C100 68.56951 100 77.41367 96.21148 84.84906C93.71877 89.74128 89.74128 93.71877 84.84906 96.21148C77.41367 100 68.56951 100 60.88323 100L39.11677 100C31.43049 100 22.58633 100 15.15094 96.21148C10.25872 93.71877 6.28123 89.74128 3.78852 84.84906C0 77.41367 0 68.56951 0 60.88323L0 39.11677C0 31.43049 0 22.58633 3.78852 15.15094C6.28123 10.25872 10.25872 6.28123 15.15094 3.78852C22.58633 0 31.43049 0 39.11677 0Z" stroke="#153C39" stroke-width="0.7" fill="none" />
+<g transform="rotate(45 50 50)" fill="none" stroke="#153C39" stroke-width=".7"><path d="M34.5 36H65.5L73 58.5C63 65 56.5 74.5 51.5 88V61.81A6 6 0 1 0 48.5 61.81V88C43.5 74.5 37 65 27 58.5Z"/><path d="M34.5 31V22C34.5 15 37 12.5 44 12.5H56C63 12.5 65.5 15 65.5 22V31Z"/></g><circle cx="0" cy="39.11677" r="1.3" fill="#F3F4ED" stroke="#2367DC" stroke-width="0.6" />
+<circle cx="100" cy="60.88323" r="1.3" fill="#F3F4ED" stroke="#2367DC" stroke-width="0.6" />
+<circle cx="60.88323" cy="0" r="1.3" fill="#F3F4ED" stroke="#2367DC" stroke-width="0.6" />
+<circle cx="39.11677" cy="100" r="1.3" fill="#F3F4ED" stroke="#2367DC" stroke-width="0.6" />
+
+</g>
+<text x="270" y="561" text-anchor="middle" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="38" font-weight="550" fill="#153C39" letter-spacing="-0.7">Construction</text><g transform="translate(570 94) scale(3.6)" >
+<path d="M26 0L74 0C88.3594 0 100 11.6406 100 26L100 74C100 88.3594 88.3594 100 74 100L26 100C11.6406 100 0 88.3594 0 74L0 26C0 11.6406 11.6406 0 26 0Z" fill="#153C39"/>
+<g transform="rotate(45 50 50)"><path d="M34.5 36H65.5L73 58.5C63 65 56.5 74.5 51.5 88V61.81A6 6 0 1 0 48.5 61.81V88C43.5 74.5 37 65 27 58.5Z" fill="#FEFFF5"/><path d="M34.5 31V22C34.5 15 37 12.5 44 12.5H56C63 12.5 65.5 15 65.5 22V31Z" fill="#C9F98D"/></g>
+</g>
+<text x="750" y="561" text-anchor="middle" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="38" font-weight="550" fill="#153C39" letter-spacing="-0.7">Circular · 0%</text><g transform="translate(1050 94) scale(3.6)" >
+<path d="M39.11677 0L60.88323 0C68.56951 0 77.41367 0 84.84906 3.78852C89.74128 6.28123 93.71877 10.25872 96.21148 15.15094C100 22.58633 100 31.43049 100 39.11677L100 60.88323C100 68.56951 100 77.41367 96.21148 84.84906C93.71877 89.74128 89.74128 93.71877 84.84906 96.21148C77.41367 100 68.56951 100 60.88323 100L39.11677 100C31.43049 100 22.58633 100 15.15094 96.21148C10.25872 93.71877 6.28123 89.74128 3.78852 84.84906C0 77.41367 0 68.56951 0 60.88323L0 39.11677C0 31.43049 0 22.58633 3.78852 15.15094C6.28123 10.25872 10.25872 6.28123 15.15094 3.78852C22.58633 0 31.43049 0 39.11677 0Z" fill="#153C39"/>
+<g transform="rotate(45 50 50)"><path d="M34.5 36H65.5L73 58.5C63 65 56.5 74.5 51.5 88V61.81A6 6 0 1 0 48.5 61.81V88C43.5 74.5 37 65 27 58.5Z" fill="#FEFFF5"/><path d="M34.5 31V22C34.5 15 37 12.5 44 12.5H56C63 12.5 65.5 15 65.5 22V31Z" fill="#C9F98D"/></g>
+</g>
+<text x="1230" y="561" text-anchor="middle" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="38" font-weight="550" fill="#153C39" letter-spacing="-0.7">Continuous · 60%</text></svg>

@@ -28,16 +28,6 @@ function perto(p, q) {
     assert.ok(m.dist(p, q) < 1e-7, p + ' e ' + q);
 }
 
-test('o guia copia o script completo e usa a mesma geometria', () => {
-    const encoded = guia.match(/<textarea id="code"[^>]*>([\s\S]*?)<\/textarea>/)[1];
-    const decode = encoded.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
-    assert.equal(decode, script);
-    const demo = guia.split('<script>')[1].split('</script>')[0];
-    assert.equal(trecho(demo, 'function motorDeCantos()', 'function desenhosDeTreino('), motor);
-    new vm.Script(demo);
-    new vm.Script(script);
-});
-
 test('17.574 perfis mantêm tangente e curvatura nas junções internas', () => {
     for (let graus = 2; graus <= 175; graus++) {
         const a = graus * Math.PI / 180;
@@ -130,101 +120,171 @@ test('uma seleção parcial não reconhecida nunca ativa o ajuste da forma intei
     assert.equal(selecionar(item({ itemCount: 1, getItem: () => valido }))[0], valido);
 });
 
-test('a ilustração do ícone usa os contornos do script e as medidas do detalhe', () => {
-    const desenho = read('Comparacao.svg');
-    const detalhe = read('Detalhe.svg');
-    const ponto = p => p.map(x => Number(x.toFixed(5))).join(' ');
-    for (const s of [0, .6]) {
-        const resultado = aplicar(icone, null, 26, s);
-        assert.equal(resultado.count, 4);
-        assert.equal(resultado.actual, 26);
-        const curvas = resultado.paths[0].cubics;
-        const d = 'M' + ponto(curvas[0][0]) + curvas.map(c => m.straight(c)
-            ? 'L' + ponto(c[3]) : 'C' + c.slice(1).map(ponto).join(' ')).join('') + 'Z';
-        assert.ok(desenho.includes('d="' + d + '" fill="#153C39"'));
-        const distancia = 100 - curvas[0][3][0];
-        const medida = distancia.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
-        assert.ok(detalhe.includes('>' + medida + ' px</text>'));
-    }
-});
+const edicoes = [
+    ['pt-BR', 'README.md', 'README.en.md', 'Comece-aqui.html', 'Comparacao.svg', 'Detalhe.svg', 'Suavizacao.gif'],
+    ['en', 'README.en.md', 'README.md', 'Start-here.html', 'Comparison.svg', 'Detail.svg', 'Smoothing.gif']
+];
+for (const [idioma, pagina, outra, guiaNome, capa, zoom, gif] of edicoes) {
+    const guia = read(guiaNome);
+    test(idioma + ' · o guia copia o script completo e usa a mesma geometria', () => {
+        const encoded = guia.match(/<textarea id="code"[^>]*>([\s\S]*?)<\/textarea>/)[1];
+        const decode = encoded.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
+        assert.equal(decode, script);
+        const demo = guia.split('<script>')[1].split('</script>')[0];
+        assert.equal(trecho(demo, 'function motorDeCantos()', 'function desenhosDeTreino('), motor);
+        new vm.Script(demo);
+        new vm.Script(script);
+    });
 
-// Verifica as ações da página em uma simulação mínima de DOM e de download.
-test('a demonstração compara, restaura e exporta os quatro exemplos em SVG', async () => {
-    let arquivo, nome;
-    const elemento = () => ({
-        attrs: {}, children: [], style: {},
-        setAttribute(k, v) { this.attrs[k] = v; },
-        getAttribute(k) { return this.attrs[k]; },
-        appendChild(e) { this.children.push(e); },
-        replaceChildren() { this.children.length = 0; },
-        click() { nome = this.download; },
-        remove() {}
+    test(idioma + ' · a ilustração do ícone usa os contornos do script e as medidas do detalhe', () => {
+        const desenho = read(capa);
+        const detalhe = read(zoom);
+        const ponto = p => p.map(x => Number(x.toFixed(5))).join(' ');
+        for (const s of [0, .6]) {
+            const resultado = aplicar(icone, null, 26, s);
+            assert.equal(resultado.count, 4);
+            assert.equal(resultado.actual, 26);
+            const curvas = resultado.paths[0].cubics;
+            const d = 'M' + ponto(curvas[0][0]) + curvas.map(c => m.straight(c)
+                ? 'L' + ponto(c[3]) : 'C' + c.slice(1).map(ponto).join(' ')).join('') + 'Z';
+            assert.ok(desenho.includes('d="' + d + '" fill="#153C39"'));
+            const distancia = 100 - curvas[0][3][0];
+            const medida = distancia.toLocaleString(idioma, { maximumFractionDigits: 1 });
+            assert.ok(detalhe.includes('>' + medida + ' px</text>'));
+        }
     });
-    const campos = Object.fromEntries([...guia.matchAll(/ id="([^"]+)"/g)].map(x => [x[1], elemento()]));
-    const exemplos = [...guia.matchAll(/<button data-fig="(\d+)"/g)].map(() => elemento());
-    assert.equal(exemplos.length, 4);
-    campos.pena.innerHTML = guia.match(/<g id="pena">(.*?)<\/g><path id="original"/)[1];
-    campos.r.value = '14';
-    campos.s.value = '60';
-    campos.plot.clientWidth = 460;
-    campos.plot.clientHeight = 284;
-    const document = {
-        getElementById: id => campos[id], querySelectorAll: () => exemplos,
-        createElement: elemento, body: elemento()
-    };
-    const URL = { createObjectURL(blob) { arquivo = blob; return 'blob:teste'; }, revokeObjectURL() {} };
-    vm.runInNewContext(guia.split('<script>')[1].split('</script>')[0], {
-        document, Blob, URL, Math, setTimeout: f => f(), window: { addEventListener() {} }
-    });
-    const forma = () => campos.mark.getAttribute('d');
-    assert.equal(campos.r.value, '26');
-    assert.equal(campos.points.hidden, true);
-    const suave = forma();
-    campos.arc.onclick();
-    const circular = forma();
-    assert.notEqual(suave, circular);
-    assert.equal(campos.r.value, '26');
-    assert.equal(campos.s.value, '0');
-    campos.smooth.onclick();
-    assert.equal(campos.s.value, '60');
-    assert.equal(forma(), suave);
-    campos.some.onclick();
-    assert.equal(campos.points.hidden, false);
-    campos.reset.onclick();
-    assert.equal(campos.points.hidden, true);
-    for (const [i, qtd] of [4, 12, 4, 2].entries()) {
-        exemplos[i].onclick();
-        assert.equal(campos.points.children.length, qtd);
-        const inicial = forma();
-        const original = campos.original.getAttribute('d');
-        assert.notEqual(inicial, original);
-        campos.compare.onclick();
-        assert.equal(forma(), original);
+
+    // Verifica as ações da página em uma simulação mínima de DOM e de download.
+    test(idioma + ' · a demonstração compara, restaura e exporta os quatro exemplos em SVG', async () => {
+        let arquivo, nome, proximo = null;
+        const janela = {
+            addEventListener() {},
+            requestAnimationFrame(fn) { assert.equal(proximo, null); proximo = fn; return 1; },
+            cancelAnimationFrame() { proximo = null; }
+        };
+        const quadro = agora => {
+            const fn = proximo;
+            proximo = null;
+            assert.equal(typeof fn, 'function');
+            fn(agora);
+        };
+        const elemento = () => ({
+            attrs: {}, children: [], style: {},
+            setAttribute(k, v) { this.attrs[k] = v; },
+            getAttribute(k) { return this.attrs[k]; },
+            appendChild(e) { this.children.push(e); },
+            replaceChildren() { this.children.length = 0; },
+            click() { nome = this.download; },
+            remove() {}
+        });
+        const campos = Object.fromEntries([...guia.matchAll(/ id="([^"]+)"/g)].map(x => [x[1], elemento()]));
+        const exemplos = [...guia.matchAll(/<button data-fig="(\d+)"/g)].map(() => elemento());
+        assert.equal(exemplos.length, 4);
+        campos.pena.innerHTML = guia.match(/<g id="pena">(.*?)<\/g><path id="original"/)[1];
+        campos.r.value = '14';
+        campos.s.value = '60';
+        campos.plot.clientWidth = 460;
+        campos.plot.clientHeight = 284;
+        const document = {
+            getElementById: id => campos[id], querySelectorAll: () => exemplos,
+            createElement: elemento, body: elemento()
+        };
+        const URL = { createObjectURL(blob) { arquivo = blob; return 'blob:teste'; }, revokeObjectURL() {} };
+        vm.runInNewContext(guia.split('<script>')[1].split('</script>')[0], {
+            document, Blob, URL, Math, setTimeout: f => f(), window: janela
+        });
+        const forma = () => campos.mark.getAttribute('d');
+        assert.equal(campos.r.value, '26');
         assert.equal(campos.points.hidden, true);
+        const suave = forma();
+        campos.arc.onclick();
+        const circular = forma();
+        assert.notEqual(suave, circular);
+        assert.equal(campos.r.value, '26');
+        assert.equal(campos.s.value, '0');
+        campos.smooth.onclick();
+        assert.equal(campos.s.value, '60');
+        assert.equal(forma(), suave);
+        assert.equal(proximo, null);
+        campos.play.onclick();
+        assert.equal(forma(), circular);
+        quadro(0); quadro(2000);
+        assert.equal(campos.s.value, '30');
+        const meio = forma();
+        assert.notEqual(meio, circular);
+        assert.notEqual(meio, suave);
+        campos.play.onclick();
+        assert.equal(proximo, null);
+        campos.play.onclick();
+        quadro(5000);
+        assert.equal(forma(), meio);
+        quadro(6650);
+        assert.equal(campos.r.value, '26');
+        assert.equal(forma(), suave);
+        assert.equal(proximo, null);
+        campos.play.onclick(); quadro(7000); quadro(9000);
         campos.save.onclick();
-        assert.ok(nome.endsWith('-original.svg'));
-        assert.ok((await arquivo.text()).includes('d="' + original + '"'));
-        campos.compare.onclick();
-        assert.equal(forma(), inicial);
-        campos.all.onclick();
-        assert.ok(campos.hint.textContent.startsWith(qtd + ' de ' + qtd));
-        campos.points.children[0].onclick();
-        assert.ok(campos.hint.textContent.startsWith((qtd - 1) + ' de ' + qtd));
-        campos.r.value = '0';
-        campos.r.oninput();
-        assert.equal(forma(), original);
+        assert.equal(proximo, null);
+        assert.ok((await arquivo.text()).includes('d="' + meio + '"'));
+        campos.play.onclick();
+        campos.s.value = '37'; campos.s.oninput();
+        assert.equal(proximo, null);
+        assert.equal(campos.s.value, '37');
+        campos.play.onclick(); exemplos[1].onclick();
+        assert.equal(proximo, null);
+        exemplos[0].onclick(); campos.reset.onclick();
+        campos.some.onclick();
+        assert.equal(campos.points.hidden, false);
         campos.reset.onclick();
-        assert.equal(forma(), inicial);
-        campos.save.onclick();
-        const texto = await arquivo.text();
-        assert.equal(arquivo.type, 'image/svg+xml;charset=utf-8');
-        assert.equal((texto.match(/<path /g) || []).length, i === 0 ? 3 : 1);
-        assert.equal(texto.includes(campos.pena.innerHTML), i === 0);
-        assert.equal(campos.pena.style.display, i === 0 ? '' : 'none');
-        assert.ok(texto.includes('d="' + inicial + '"'));
-        assert.doesNotMatch(texto, /NaN|Infinity|stroke|<script|<button/);
-    }
-});
+        assert.equal(campos.points.hidden, true);
+        for (const [i, qtd] of [4, 12, 4, 2].entries()) {
+            exemplos[i].onclick();
+            assert.equal(campos.points.children.length, qtd);
+            const inicial = forma();
+            const original = campos.original.getAttribute('d');
+            assert.notEqual(inicial, original);
+            campos.compare.onclick();
+            assert.equal(forma(), original);
+            assert.equal(campos.points.hidden, true);
+            campos.save.onclick();
+            assert.ok(nome.endsWith('-original.svg'));
+            assert.ok((await arquivo.text()).includes('d="' + original + '"'));
+            campos.compare.onclick();
+            assert.equal(forma(), inicial);
+            campos.all.onclick();
+            assert.ok(campos.hint.textContent.startsWith(qtd + (idioma === 'en' ? ' of ' : ' de ') + qtd));
+            campos.points.children[0].onclick();
+            assert.ok(campos.hint.textContent.startsWith((qtd - 1) + (idioma === 'en' ? ' of ' : ' de ') + qtd));
+            campos.r.value = '0';
+            campos.r.oninput();
+            assert.equal(forma(), original);
+            campos.reset.onclick();
+            assert.equal(forma(), inicial);
+            campos.save.onclick();
+            const texto = await arquivo.text();
+            assert.equal(arquivo.type, 'image/svg+xml;charset=utf-8');
+            assert.equal((texto.match(/<path /g) || []).length, i === 0 ? 3 : 1);
+            assert.equal(texto.includes(campos.pena.innerHTML), i === 0);
+            assert.equal(campos.pena.style.display, i === 0 ? '' : 'none');
+            assert.ok(texto.includes('d="' + inicial + '"'));
+            assert.doesNotMatch(texto, /NaN|Infinity|stroke|<script|<button/);
+        }
+    });
+
+    test(idioma + ' · a apresentação aponta para a versão e os recursos corretos', () => {
+        const versao = script.match(/const version='([^']+)'/)[1];
+        assert.ok(guia.includes('Beta ' + versao));
+        const texto = read(pagina);
+        for (const link of [outra, capa, zoom, gif, guiaNome, '/releases/tag/v' + versao,
+                           '/releases/download/v' + versao + '/Canto-Continuo-' + versao + '.zip']) {
+            assert.ok(texto.includes(link), link);
+        }
+        const bytes = readFileSync(join(__dirname, gif));
+        assert.equal(bytes.toString('ascii', 0, 6), 'GIF89a');
+        assert.ok(bytes.includes('NETSCAPE2.0'));
+        assert.equal(bytes.at(-1), 0x3b);
+    });
+}
 
 // Simula somente o ciclo da janela. Não substitui a validação no Affinity.
 function testarJanela({ confirmar = true, falha = false, raio = 14 } = {}) {

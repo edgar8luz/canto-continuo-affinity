@@ -1,5 +1,5 @@
 /*
- * Canto Contínuo 0.2.0 beta · Affinity 3.3.4 · edgar8luz
+ * Canto Contínuo 0.2.1 beta · Affinity 3.3.4 · edgar8luz
  * SPDX-License-Identifier: MIT
  * Salve no Editor de scripts em CommonJS, com “Executar como módulo” desativado.
  * Não exige permissões de rede, arquivos, IA ou geração dinâmica de código.
@@ -330,7 +330,7 @@ function motorDeCantos(){
 }
 
 const engine=motorDeCantos();
-const version='0.2.0';
+const version='0.2.1';
 const enumValue=e=>e!=null&&e.value!==undefined?e.value:e;
 const xy=p=>[Number(p.x),Number(p.y)];
 const pt=v=>Number(v.toFixed(2)).toString().replace('.',',');

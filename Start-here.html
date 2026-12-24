@@ -1,0 +1,1201 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Canto Contínuo · Try it and install in Affinity</title>
+<style>
+*{box-sizing:border-box}
+html{background:#f3f4ef;color:#153832;font:16px/1.48 -apple-system,BlinkMacSystemFont,Inter,"Helvetica Neue",Arial,sans-serif}
+body{margin:0} main{max-width:1120px;margin:auto;padding:24px 34px 42px}
+header,.row,.row label{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #c9d4cc;padding-bottom:18px}
+header div{display:flex;align-items:center;gap:14px}
+h1,h2,p,figure{margin:0}h1{font-size:26px;letter-spacing:-1px;line-height:1.25}h2{font-size:24px;letter-spacing:-.8px;font-weight:630}
+.meta{font-size:14px;color:#4c655e}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:5%;align-items:start;margin:28px 0}
+.lab{background:white;border-radius:20px;overflow:hidden;border:1px solid #d7e1d9}
+.buttons{display:flex;gap:2px;padding:3px;border-radius:10px;background:#eef1ed;margin:14px}
+button,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;font-weight:500}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #2472cc;outline-offset:3px}
+.buttons button{padding:7px 6px;background:transparent;border:0;border-radius:8px;font-size:14px;flex:1}
+.buttons button[aria-pressed=true]{background:white;box-shadow:0 2px 4px #163a321c}
+.plot{height:284px;position:relative;background-image:radial-gradient(#163a321b .7px,transparent .9px);background-size:15px 15px;background-position:center}
+.plot>svg,.nodes{position:absolute;inset:0;width:100%;height:100%}
+.node{background:none;border:0;padding:0;margin:0;width:40px;height:40px;position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center}
+.node::before{content:"";display:block;background:#fff;border:1.5px solid #2472cc;border-radius:2px;width:8px;height:8px;box-shadow:0 0 0 1.2px white}
+.node[aria-pressed=true]::before{background:#2472cc;border-radius:50%;width:10px;height:10px}
+.node:hover::before{box-shadow:0 0 0 4px #2472cc38}
+#hint{text-align:center;margin:8px 12px 12px;font-size:13px;color:#3d625b}
+.controls{padding:4px 20px 18px;border-top:1px solid #e3e9e4}
+.controls .buttons{margin:12px 0}.controls label{display:block;margin-top:10px;font-size:14px;font-weight:550}
+.controls label span{display:flex;align-items:center;justify-content:space-between}
+output{font-variant-numeric:tabular-nums;font-weight:450}
+input[type=range]{display:block;width:100%;margin:7px 0;accent-color:#1a6150}
+figcaption{font-size:14px;color:#47635b;margin:12px 4px}
+.right{padding:4px 0}
+.right>p{margin:4px 0 22px;color:#49655d;font-size:15px}
+ol{list-style:none;counter-reset:step;padding:0;margin:0}
+li{position:relative;counter-increment:step;padding:0 0 0 42px;margin:0 0 22px}
+li::before{position:absolute;left:0;top:0;content:counter(step);width:28px;height:28px;display:grid;place-items:center;background:#e0e9e1;color:#194c40;border-radius:99px;font-weight:600;font-size:14px}
+strong{font-weight:630}
+li p{margin-top:4px;color:#3f5d55;font-size:15px}
+#copy{margin:12px 0 2px;padding:10px 18px;border:0;color:white;background:#154d41;border-radius:10px}
+#copy:hover{background:#206453}
+#msg{font-size:14px;color:#235b50}
+#msg:empty{display:none}
+details{border-top:1px solid #c9d4cc;padding:14px 0}
+summary{font-weight:550;cursor:pointer}
+details p{margin:10px 0;color:#39574e;max-width:80ch}
+textarea{display:block;width:100%;height:170px;resize:vertical;border:1px solid #c4d1c8;background:white;font:13px/1.45 ui-monospace,monospace;padding:10px;margin-top:12px}
+kbd{display:inline-block;border:1px solid #c6d2cb;border-radius:4px;font:inherit;font-size:14px;padding:0 4px;background:white}
+footer{font-size:13px;color:#516a62;margin:12px 0}
+@media(max-width:790px){main{padding:18px 12px 28px}.grid{grid-template-columns:1fr;gap:22px}.right{padding:0 6px}.buttons button{font-size:13px}.right>p{margin-bottom:14px}.plot{height:265px}header{gap:5px}h1{font-size:24px}.meta{margin-left:2px}}
+button{touch-action:manipulation}
+.grid>*{min-width:0}
+.actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.actions button{font-size:14px;line-height:1.2;min-height:36px;padding:8px 12px;border:1px solid #c9d4cc;border-radius:9px;background:#fff;color:#154d41}
+.actions button:hover{background:#eef5ef}
+.actions button[aria-pressed=true]{background:#e2f1ff;border-color:#286caa;color:#174c7a}
+#save{margin-left:auto;color:#fff;background:#154d41;border-color:#154d41}
+#save:hover{background:#206453}
+.nodes[hidden]{display:none}
+.actions button:focus-visible,.node:focus-visible{outline-offset:1px}
+.node:focus-visible{border-radius:8px}
+#hint{min-height:1.5em}
+@media(max-width:420px),(min-width:791px) and (max-width:910px){
+ .controls{padding-left:12px;padding-right:12px}
+ .actions button{font-size:13px;padding:8px 7px}
+}
+@media(max-width:370px){.actions{display:grid;grid-template-columns:1fr 1fr}#save{margin-left:0;grid-column:1 / -1}}
+.quick{display:flex;align-items:center;gap:6px;margin:12px 0 0;flex-wrap:wrap}
+.quick button{padding:6px 12px;line-height:1.25;border:1px solid #c9d4cc;border-radius:9px;font-size:14px;background:white;color:#18483f}
+.quick button:hover{background:#f0f5ef}
+.quick button[aria-pressed=true]{background:#153c39;color:#fefff5;border-color:#153c39}
+.quick button[aria-pressed=true]{box-shadow:inset 0 -3px #8abb70}
+.intro{margin:18px 0 0;font-size:17px;max-width:70ch;letter-spacing:-.2px}
+.grid{margin-top:20px}
+@media(max-width:450px){.lab>.buttons{margin:10px;display:grid;grid-template-columns:1fr 1fr}.intro{font-size:16px}.quick button{font-size:13px;padding:7px 9px}}
+header a{color:#144f43;font-size:14px;text-underline-offset:3px}
+.quick button{flex:1 0 auto;padding-inline:9px;font-size:13px}
+.quick button[aria-pressed=true]:before{content:none}
+#play{min-width:85px;display:inline-flex;gap:7px;align-items:center;justify-content:center;color:#153c39;background:#dbf6b9;border-color:#accd8c;box-shadow:none}
+#play:before{content:"";display:inline-block;width:0;height:0;border:5px solid transparent;border-right:none;border-left:8px solid currentColor}
+#play[aria-pressed=true]:before{box-sizing:border-box;width:8px;height:10px;border:0;border-left:3px solid currentColor;border-right:3px solid currentColor}
+#play:hover{background:#c9f98d}
+@media (max-width:440px),(min-width:791px) and (max-width:900px){.quick{display:grid;grid-template-columns:1fr 1fr}.quick button{padding:8px 3px}#play{grid-column:1/-1}}
+</style>
+<main>
+<header><div><svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true"><path id="logo" fill="#153c39"/><g transform="rotate(45 50 50)"><path d="M34.5 36H65.5L73 58.5C63 65 56.5 74.5 51.5 88V61.81A6 6 0 1 0 48.5 61.81V88C43.5 74.5 37 65 27 58.5Z" fill="#FEFFF5"/><path d="M34.5 31V22C34.5 15 37 12.5 44 12.5H56C63 12.5 65.5 15 65.5 22V31Z" fill="#C9F98D"/></g></svg><h1>Canto Contínuo</h1></div><span class="meta">Affinity 3.3.4 &nbsp; / &nbsp; Mac &nbsp; · &nbsp; Beta 0.2.1 &nbsp; · &nbsp; <a href="Comece-aqui.html" lang="pt-BR">Português</a></span></header>
+<p class="intro">Where does the curve begin? Click <strong>Animate</strong> and watch the top right corner. Smoothing moves from <strong>0%</strong> to <strong>60%</strong> while the radius setting stays the same.</p>
+<div class="grid">
+<figure>
+<section class="lab" aria-label="Artwork preview">
+<div class="buttons" role="group" aria-label="Example">
+<button data-fig="0" aria-pressed="true">Icon</button>
+<button data-fig="1" aria-pressed="false">Letter E</button>
+<button data-fig="2" aria-pressed="false">Rectangle</button>
+<button data-fig="3" aria-pressed="false">Leaf</button>
+</div>
+<div class="plot" id="plot">
+<svg xmlns="http://www.w3.org/2000/svg" id="art" role="img" aria-label="Smoothing preview"><path id="mark" fill="#153c39"/><g id="pena"><g transform="rotate(45 50 50)"><path d="M34.5 36H65.5L73 58.5C63 65 56.5 74.5 51.5 88V61.81A6 6 0 1 0 48.5 61.81V88C43.5 74.5 37 65 27 58.5Z" fill="#FEFFF5"/><path d="M34.5 31V22C34.5 15 37 12.5 44 12.5H56C63 12.5 65.5 15 65.5 22V31Z" fill="#C9F98D"/></g></g><path id="original" fill="none" stroke="#2472cc" stroke-opacity=".65" stroke-dasharray="3 3" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+<div class="nodes" id="points" role="group" aria-label="Available corners"></div>
+</div>
+<p id="hint" role="status"></p>
+<div class="controls">
+<div class="buttons" role="group" aria-label="Select corners">
+<button id="all" aria-pressed="true">All</button><button id="some" aria-pressed="false">By node</button>
+</div>
+<label><span>Radius <output id="nr" for="r">26 px</output></span><input type="range" id="r" min="0" max="70" step="1" value="26"></label>
+<label><span>Smoothing <output id="ns" for="s">60%</output></span><input type="range" id="s" min="0" max="100" step="1" value="60"></label>
+<div class="quick" role="group" aria-label="Compare smoothing at the same radius"><button id="arc" aria-pressed="false">Circular · 0%</button><button id="smooth" aria-pressed="true">Continuous · 60%</button><button id="play" aria-pressed="false" aria-controls="plot s">Animate</button></div>
+<div class="actions">
+<button id="compare" aria-pressed="false" aria-controls="plot">Show original</button>
+<button id="reset">Reset</button>
+<button id="save">Save SVG</button>
+</div>
+</div>
+</section>
+<figcaption>Pause to inspect a corner or drag the smoothing slider. In <strong>By node</strong> mode, click the dots to choose corners. <strong>Show original</strong> reveals the unrounded shape. <strong>Save SVG</strong> exports the visible drawing without guides. In Affinity, select the nodes before running the script.</figcaption>
+</figure>
+<section class="right">
+<h2>Install in Affinity</h2>
+<p>Save the script once to use it on your own artwork. Already running 0.2.0? You can use this guide without reinstalling.</p>
+<ol>
+<li><strong>Enable scripting</strong><p>On a Mac, open Affinity › Settings › Scripting. Turn on scripting. You can leave network, file system, AI and dynamic code generation permissions off.</p></li>
+<li><strong>Copy the code</strong><p>Only the script is copied. You can review it at the bottom of this page.</p>
+<button id="copy">Copy code</button><p id="msg" role="status"></p></li>
+<li><strong>Save to the library</strong><p>Open Window › Scripting › Script Editor. Create a new script, paste with <kbd>⌘ V</kbd> and choose Save As. Name it <strong>Canto Contínuo</strong>. Leave “Run as module” off.</p></li>
+<li><strong>Try it on the letter E</strong><p>Open <strong>Treino.svg</strong> in Affinity and select the E with the Move Tool. Run Canto Contínuo from Window › Scripting › Scripts Library. The dialog is in Portuguese. Set <strong>Raio</strong> (radius) to <strong>14</strong> and <strong>Suavização</strong> (smoothing) to <strong>60%</strong>. Check the units in the radius field. If Affinity asks you to trust the script, review it before confirming.</p></li>
+</ol>
+</section></div>
+<details open><summary>Adjust individual corners</summary>
+<p>In the practice file, cancel the first preview or undo with <kbd>⌘ Z</kbd>. Use the Node Tool to select the two inside corners between the top and middle arms of the E. Run Canto Contínuo. Look for “Só nos nós selecionados” (selected nodes only). If you see “All os cantos compatíveis” (all compatible corners), cancel and check your selection.</p>
+<p>Start with an unrounded rectangle to change all four corners at once. To pick nodes on a geometric shape, duplicate the shape, convert the copy to curves and use the Node Tool.</p></details>
+<details><summary>Work with curved segments</summary><p>Select the leaf in the practice file. Enable “Incluir encontros com curvas” (include joins with curves). This option appears for sharp joins between a line and a curve or between two curves. Smooth joins need no adjustment. The leaf demo on this page already includes curved joins.</p>
+<p>Radius sets the scale of a corner. Smoothing controls how the path enters and leaves the curve. Start at 60% and adjust the radius first. When there is little room, the tool tries to reduce the radius and displays the value in pixels. On curved segments, the radius is a local reference.</p></details>
+<details><summary>Return to the original</summary><p>Cancel to discard the preview. On confirmation, the script tries to create a new editable vector and hide the original in Layers. Press <kbd>⌘ Z</kbd> to undo. To change a corner later, hide the copy and select the original again. The controls do not stay linked to the resulting curves.</p></details>
+<details><summary>Compatibility and beta limitations</summary>
+<p>The 0.2.0 preview was checked in Affinity 3.3.4 for macOS on the whole E and two selected nodes. Version 0.2.1 uses the same corner geometry. Check the position and fill of the new shape and try Undo on your Mac before using the script in a project.</p>
+<p>Use simple vectors without masks, effects or multiple fills. Convert a copy of any text to curves. Select individual shapes within groups. The script tries to skip incompatible shapes and smooth nodes. The icon uses an original construction grid. We chose 60% smoothing for this comparison.</p>
+<p>Short segments, tight curves, overlapping nodes and narrow counters in letters may need a smaller radius. Overlap detection is approximate. Review the preview carefully, especially with gradients, special strokes and artboards. Check the Script Editor log if an error occurs.</p></details>
+<details id="source"><summary>Review or copy the code manually</summary><p>Click the code, then use <kbd>⌘ A</kbd> and <kbd>⌘ C</kbd>. The same code is available in <strong>Canto-Continuo.js</strong>.</p>
+<textarea id="code" readonly spellcheck="false" aria-label="Canto Contínuo source code">/*
+ * Canto Contínuo 0.2.1 beta · Affinity 3.3.4 · edgar8luz
+ * SPDX-License-Identifier: MIT
+ * Salve no Editor de scripts em CommonJS, com “Executar como módulo” desativado.
+ * Não exige permissões de rede, arquivos, IA ou geração dinâmica de código.
+ * A geometria vem das curvas do documento. O resultado é uma cópia vetorial.
+ */
+'use strict';
+(function(){
+const {Document}=require('/document.js');
+const {Selection,SubSelectionType}=require('/selections.js');
+const {CurveBuilder,PolyCurve,CurveNodeType}=require('/geometry.js');
+const {PolyCurveNodeDefinition}=require('/nodes.js');
+const {Dialog,DialogResult}=require('/dialog.js');
+const {UnitType}=require('/units.js');
+const {DocumentCommand,CompoundCommandBuilder,AddChildNodesCommandBuilder,InsertionMode}=require('/commands.js');
+// Geometria em pixels do documento. Cada trecho é uma Bézier cúbica.
+// Canto entre retas: transições de curvatura progressiva, arco e transição.
+// Nenhum acesso a camadas, arquivos, rede ou serviços externos neste módulo.
+function motorDeCantos(){
+    const PI=Math.PI, EPS=1e-8;
+    const add=(a,b)=&gt;[a[0]+b[0],a[1]+b[1]], sub=(a,b)=&gt;[a[0]-b[0],a[1]-b[1]];
+    const times=(v,t)=&gt;[t*v[0],t*v[1]], go=(p,u,d)=&gt;add(p,times(u,d));
+    const dot=(u,v)=&gt;u[0]*v[0]+u[1]*v[1], cross=(u,v)=&gt;u[0]*v[1]-u[1]*v[0];
+    const len=u=&gt;Math.hypot(u[0],u[1]), dist=(a,b)=&gt;len(sub(a,b));
+    const unit=u=&gt;len(u)&gt;EPS?times(u,1/len(u)):null;
+    const angle=(u,v)=&gt;Math.atan2(cross(u,v),dot(u,v));
+    const rotate=(u,t)=&gt;[u[0]*Math.cos(t)-u[1]*Math.sin(t),u[1]*Math.cos(t)+u[0]*Math.sin(t)];
+    const mix=(a,b,t)=&gt;go(a,sub(b,a),t);
+    const line=(a,b)=&gt;[a,mix(a,b,1/3),mix(a,b,2/3),b];
+    const finite=v=&gt;Number.isFinite(v[0])&amp;&amp;Number.isFinite(v[1]);
+    function straight(c){
+        const d=sub(c[3],c[0]),h=len(d);
+        if(h&lt;=EPS)return false;
+        const a=sub(c[1],c[0]),b=sub(c[2],c[0]),tol=Math.max(1e-8,h*1e-9)*h;
+        return Math.abs(cross(a,d))&lt;=tol&amp;&amp;Math.abs(cross(b,d))&lt;=tol&amp;&amp;
+            dot(a,d)&gt;=-tol&amp;&amp;dot(b,d)&lt;=h*h+tol&amp;&amp;dot(a,d)&lt;=dot(b,d)+tol;
+    }
+    function split(c,t){
+        const a=mix(c[0],c[1],t), b=mix(c[1],c[2],t), d=mix(c[2],c[3],t);
+        const e=mix(a,b,t), f=mix(b,d,t), p=mix(e,f,t);
+        return [[c[0],a,e,p],[p,f,d,c[3]]];
+    }
+    function portion(e,a,b){
+        if(a&lt;=0&amp;&amp;b&gt;=1)return e.c;
+        if(e.isLine)return line(mix(e.c[0],e.c[3],a),mix(e.c[0],e.c[3],b));
+        const c=b&lt;1?split(e.c,b)[0]:e.c;
+        return a&gt;0?split(c,a/b)[1]:c;
+    }
+    function tangent(c,last){
+        const a=last?3:0,d=last?-1:1;
+        for(let j=1;j&lt;=3;j++){
+            let u=unit(times(sub(c[a+d*j],c[a]),d));
+            if(u)return u;
+        }
+        return null;
+    }
+    function curvature(c,last){
+        const a=last?3:0,d=last?-1:1;
+        const v=times(sub(c[a+d],c[a]),d),acc=sub(c[a+2*d],c[a+d]);
+        const L=len(v);
+        return L&lt;EPS?NaN:(2/3)*cross(v,acc)/(L*L*L);
+    }
+    // Integração de Gauss-Legendre para comprimento de arco e espiral de Euler.
+    const X=[.1834346424956498,.525532409916329,.7966664774136267,.9602898564975363];
+    const W=[.362683783378362,.3137066458778873,.2223810344533745,.1012285362903763];
+    function integral(f,a,b){
+        const mid=(a+b)/2,half=(b-a)/2;
+        let z=0;
+        for(let i=0;i&lt;4;i++)z+=W[i]*(f(mid-X[i]*half)+f(mid+X[i]*half));
+        return z*half;
+    }
+    function edge(c){
+        if(c.length!==4||!c.every(finite))throw Error('Há coordenadas inválidas no traçado.');
+        const isLine=straight(c);
+        if(isLine)return {c,isLine,L:dist(c[0],c[3])};
+        const d0=sub(c[1],c[0]), d1=sub(c[2],c[1]),d2=sub(c[3],c[2]);
+        const speed=t=&gt;{const z=1-t;return 3*Math.hypot(z*z*d0[0]+2*z*t*d1[0]+t*t*d2[0],z*z*d0[1]+2*z*t*d1[1]+t*t*d2[1])};
+        const lengths=[0];
+        for(let i=0;i&lt;8;i++)lengths.push(lengths[i]+integral(speed,i/8,(i+1)/8));
+        return {c,isLine,L:lengths[8],speed,lengths};
+    }
+    function arcT(e,s){
+        if(s&lt;=0)return 0;
+        if(s&gt;=e.L)return 1;
+        if(e.isLine)return s/e.L;
+        let k=0;
+        while(k&lt;7&amp;&amp;e.lengths[k+1]&lt;s)k++;
+        const x0=k/8;
+        let lo=x0,hi=(k+1)/8;
+        for(let i=0;i&lt;31;i++){
+            const m=(lo+hi)*.5;
+            if(e.lengths[k]+integral(e.speed,x0,m)&lt;s)lo=m;
+            else hi=m;
+        }
+        return (lo+hi)/2;
+    }
+    // Ajusta as alças para casar tangentes e curvaturas nas duas extremidades.
+    function fit(p,q,u,v,k0,k1,h,j){
+        const a=cross(u,v), D=sub(q,p), L=len(D), b=cross(u,D), d=cross(D,v);
+        if(!Number.isFinite(k0+k1)||L&lt;EPS)return null;
+        for(let it=0;it&lt;15;it++){
+            const f=1.5*k0*h*h+a*j-b,g=1.5*k1*j*j+a*h-d;
+            if(Math.max(Math.abs(f),Math.abs(g))&lt;2e-12*L)break;
+            const h00=3*k0*h,h11=3*k1*j,det=h00*h11-a*a;
+            if(Math.abs(det)&lt;1e-15)return null;
+            h-=(h11*f-a*g)/det;
+            j-=(h00*g-a*f)/det;
+            if(h&lt;=0||j&lt;=0||h&gt;L||j&gt;L)return null;
+        }
+        if(Math.abs(1.5*k0*h*h+a*j-b)+Math.abs(1.5*k1*j*j+a*h-d)&gt;1e-8*L)return null;
+        const c=[p,go(p,u,h),go(q,v,-j),q];
+        if(dot(sub(c[2],c[1]),D)&lt;-1e-9*L*L)return null;
+        return c;
+    }
+    function spiral(beta,arcK){
+        // Raio unitário. A fase cresce quadraticamente ao longo da transição.
+        const C=t=&gt;[2*beta*integral(x=&gt;Math.cos(beta*x*x),0,t),2*beta*integral(x=&gt;Math.sin(beta*x*x),0,t)];
+        const v=t=&gt;[Math.cos(beta*t*t),Math.sin(beta*t*t)];
+        const stops=beta&gt;1?[0,.69,1]:[0,1];
+        let pieces=[];
+        for(let i=1;i&lt;stops.length;i++){
+            let a=stops[i-1],b=stops[i],h=2*beta*(b-a)/3;
+            let result=fit(C(a),C(b),v(a),v(b),a,b===1?arcK:b,h,h);
+            if(!result)return null;
+            pieces.push(result);
+        }
+        return {pieces,end:C(1)};
+    }
+    function profile(a,s){
+        const beta=a*s/2, arc=a*(1-s), n=arc&gt;1e-9?Math.ceil(arc/(PI/2)-1e-10):0;
+        const step=n?arc/n:0,arcK=1-Math.pow(Math.sin(step/4),4);
+        const transition=beta&gt;1e-9?spiral(beta,arcK):{end:[0,0],pieces:[]};
+        if(!transition)return null;
+        const offset=transition.end[1]+Math.cos(beta);
+        const along=offset*Math.tan(a/2);
+        const trim=along+transition.end[0]-Math.sin(beta);
+        const before=[-trim,0], after=times([Math.cos(a),Math.sin(a)],trim);
+        const fromStart=p=&gt;add(before,p);
+        const fromEnd=p=&gt;go(go(after,[Math.cos(a),Math.sin(a)],-p[0]),[-Math.sin(a),Math.cos(a)],p[1]);
+        const parts=transition.pieces.map(c=&gt;c.map(fromStart));
+        let at=fromStart(transition.end);
+        const center=[-along,offset], h=4/3*Math.tan(step/4);
+        for(let i=0;i&lt;n;i++){
+            const t=beta+i*step, f=t+step;
+            const end=i===n-1?fromEnd(transition.end):add(center,[Math.sin(f),-Math.cos(f)]);
+            parts.push([at,go(at,[Math.cos(t),Math.sin(t)],h),go(end,[Math.cos(f),Math.sin(f)],-h),end]);
+            at=end;
+        }
+        for(let i=transition.pieces.length-1;i&gt;=0;--i)parts.push(transition.pieces[i].slice().reverse().map(fromEnd));
+        return {trim,parts};
+    }
+    function prepare(raw,closed,chosen){
+        if(!raw.length)throw Error('Há um traçado vazio.');
+        const E=raw.map(edge),n=E.length;
+        let joints=[],softCount=0,straightCount=0;
+        for(let i=0;i&lt;n;i++){
+            const left=E[(i+n-1)%n],right=E[i];
+            if(!i&amp;&amp;!closed)continue;
+            if(dist(left.c[3],right.c[0])&gt;1e-5)throw Error('O traçado tem um trecho desconectado.');
+            if(chosen&amp;&amp;!chosen.has(i))continue;
+            const u=tangent(left.c,true),v=tangent(right.c,false);
+            if(!u||!v||Math.min(left.L,right.L)&lt;1e-5)continue;
+            const turn=angle(u,v);
+            if(Math.abs(turn)&lt;PI/90||Math.abs(turn)&gt;PI*175/180)continue;
+            const curved=!left.isLine||!right.isLine;
+            if(curved)softCount++;else straightCount++;
+            joints.push({i,u,v,turn,curved});
+        }
+        return {E,closed,joints,straightCount,softCount};
+    }
+    function connect(a,b,j,prof,s){
+        const u=tangent(a,true)||j.u,v=tangent(b,false)||j.v;
+        if(!u||!v)return null;
+        const theta=angle(u,v),start=a[3],end=b[0];
+        if(theta*j.turn&lt;=0||Math.abs(theta-j.turn)&gt;.54||Math.abs(theta)&lt;.025||Math.abs(theta)&gt;3.08)return null;
+        const cr=cross(u,v),d=sub(end,start);
+        const x=cross(d,v)/cr,y=cross(u,d)/cr;
+        if(Math.min(x,y)&lt;1e-7||Math.max(x,y)&gt;2*Math.min(x,y))return null;
+        if(j.curved)prof=profile(Math.abs(theta),s);
+        if(!prof)return null;
+        const corner=go(start,u,x);
+        const f=Math.cos(theta),g=Math.sin(Math.abs(theta));
+        // A transformação local também cobre cantos internos e espelhamentos.
+        const map=p=&gt;{
+            const Y=p[1]/g, X=p[0]-f*Y;
+            return go(go(corner,u,X*x/prof.trim),v,Y*y/prof.trim);
+        };
+        const out=prof.parts.map(c=&gt;c.map(map));
+        out[0][0]=start;out[out.length-1][3]=end;
+        for(let k=1;k&lt;out.length;k++)out[k][0]=out[k-1][3];
+        if(j.curved&amp;&amp;s&gt;0){
+            const last=out.length-1;
+            for(const k of [0,last]){
+                const c=out[k];
+                let repl=fit(c[0],c[3],tangent(c,false),tangent(c,true),
+                    k===0?curvature(a,true):curvature(c,false),
+                    k===last?curvature(b,false):curvature(c,true),
+                    dist(c[0],c[1]),dist(c[2],c[3]));
+                if(!repl)return null;
+                out[k]=repl;
+            }
+        }
+        return out;
+    }
+    function plan(path,s,curves){
+        const n=path.E.length, joins=new Array(n).fill(null);
+        let bound=Infinity,count=0,excluded=0;
+        for(const j of path.joints){
+            if(j.curved&amp;&amp;!curves)continue;
+            let prof=profile(Math.abs(j.turn),s);
+            if(!prof){excluded++;continue}
+            joins[j.i]={j,prof};count++;
+        }
+        for(let i=0;i&lt;n;i++){
+            let A=joins[i],B=joins[(i+1)%n];
+            const sum=(A?A.prof.trim:0)+(B?B.prof.trim:0);
+            if(sum&gt;0)bound=Math.min(bound,path.E[i].L/sum);
+        }
+        return {path,joins,bound,count,excluded};
+    }
+    function render(job,r){
+        const {joins,path}=job,E=path.E,n=E.length;
+        if(!job.count||r&lt;=0)return {closed:path.closed,cubics:E.map(e=&gt;e.c),changed:false};
+        // A margem mínima conserva a tangente quando dois cantos se encontram.
+        const inner=E.map((e,i)=&gt;{
+            const q=joins[i],d=joins[(i+1)%n];
+            const a=q?r*q.prof.trim:0,b=d?r*d.prof.trim:0;
+            return portion(e,a?arcT(e,a):0,b?arcT(e,e.L-b):1);
+        });
+        const cubics=[];
+        for(let i=0;i&lt;n;i++){
+            const m=(i+1)%n, joint=joins[m];
+            if(!E[i].isLine||dist(inner[i][0],inner[i][3])&gt;1e-7)cubics.push(inner[i]);
+            if(!joint)continue;
+            let newC=connect(inner[i],inner[m],joint.j,joint.prof,job.soft);
+            if(!newC)return null;
+            for(const c of newC)cubics.push(c);
+        }
+        return {closed:path.closed,cubics,changed:true};
+    }
+    function flatten(c,tol,samples,depth){
+        const d=sub(c[3],c[0]),h=len(d);
+        const err=Math.max(Math.abs(cross(d,sub(c[1],c[0]))),Math.abs(cross(d,sub(c[2],c[0]))));
+        if(depth&gt;=10||(h&gt;EPS&amp;&amp;err&lt;=h*tol&amp;&amp;dot(sub(c[2],c[1]),d)&gt;=-tol*h)){
+            samples.push(c[3]);return;
+        }
+        const halves=split(c,.5);
+        flatten(halves[0],tol,samples,depth+1);flatten(halves[1],tol,samples,depth+1);
+    }
+    function polygon(cubics,tol){
+        const pts=[cubics[0][0]];
+        for(const c of cubics){
+            if(straight(c))pts.push(c[3]);else flatten(c,tol,pts,0);
+        }
+        return pts;
+    }
+    function area(P){
+        let z=0;
+        for(let i=2;i&lt;P.length;i++)z+=cross(sub(P[i-1],P[0]),sub(P[i],P[0]));
+        return z/2;
+    }
+    function inside(p,P){
+        let yes=false;
+        for(let i=1;i&lt;P.length;i++){
+            const a=P[i-1],b=P[i];
+            if((a[1]&gt;p[1])!==(b[1]&gt;p[1])&amp;&amp;p[0]&lt;a[0]+(p[1]-a[1])*(b[0]-a[0])/(b[1]-a[1]))yes=!yes;
+        }
+        return yes;
+    }
+    function cuts(a,b){
+        const u=sub(a.q,a.p),v=sub(b.q,b.p),d=sub(b.p,a.p);
+        const det=cross(u,v);
+        if(Math.abs(det)&lt;1e-13)return false;
+        const t=cross(d,v)/det,s=cross(d,u)/det;
+        return t&gt;1e-8&amp;&amp;t&lt;1-1e-8&amp;&amp;s&gt;1e-8&amp;&amp;s&lt;1-1e-8;
+    }
+    function safe(paths,before,tolerance){
+        const after=paths.map(x=&gt;polygon(x.cubics,tolerance));
+        const edges=[];
+        for(let k=0;k&lt;paths.length;k++){
+            const P=after[k],orig=before[k];
+            if(paths[k].closed&amp;&amp;paths[k].changed){
+                if(area(orig)*area(P)&lt;=0)return false;
+                for(let j=0;j&lt;paths.length;j++)if(j!==k&amp;&amp;paths[j].closed&amp;&amp;
+                    inside(before[j][0],orig)!==inside(after[j][0],P))return false;
+            }
+            for(let i=1;i&lt;P.length;i++){
+                const p=P[i-1],q=P[i];
+                if(!finite(p)||!finite(q))return false;
+                edges.push({k,i,p,q,min:Math.min(p[0],q[0]),max:Math.max(p[0],q[0]),
+                    top:Math.min(p[1],q[1]),bottom:Math.max(p[1],q[1])});
+            }
+        }
+        edges.sort((a,b)=&gt;a.min-b.min);
+        for(let i=0;i&lt;edges.length;i++){
+            const a=edges[i];
+            for(let j=i+1;j&lt;edges.length&amp;&amp;edges[j].min&lt;=a.max;j++){
+                const b=edges[j];
+                if(a.top&gt;b.bottom||b.top&gt;a.bottom||(!paths[a.k].changed&amp;&amp;!paths[b.k].changed))continue;
+                if(a.k===b.k&amp;&amp;Math.abs(a.i-b.i)&lt;=1)continue;
+                if(cuts(a,b))return false;
+            }
+        }
+        return true;
+    }
+    function solve(paths,r,s,curves){
+        if(!Number.isFinite(r)||!Number.isFinite(s)||r&lt;0||s&lt;0||s&gt;1)throw Error('Confira o raio e a suavização.');
+        let jobs=paths.map(p=&gt;Object.assign(plan(p,s,curves),{soft:s}));
+        let n=0,bound=r,excluded=0;
+        for(const j of jobs){
+            n+=j.count;excluded+=j.excluded;
+            if(j.count)bound=Math.min(bound,j.bound*(j.joins.some(a=&gt;a&amp;&amp;a.j.curved) ? .998 : 1));
+        }
+        const unchanged={count:0,excluded:n+excluded,actual:0,paths:null};
+        if(!n||!r||bound&lt;1e-5)return unchanged;
+        const tol=Math.min(.06,Math.max(.0005,bound*.003));
+        const original=paths.map(p=&gt;polygon(p.E.map(e=&gt;e.c),tol));
+        let current=bound,fail=0;
+        for(let k=0;k&lt;9;k++){
+            const proposed=jobs.map(j=&gt;render(j,current));
+            if(proposed.every(Boolean)&amp;&amp;safe(proposed,original,tol)){
+                return {paths:proposed,count:n,actual:current,excluded,restricted:!!fail||current&lt;r-1e-7};
+            }
+            fail++;current*=.72;
+        }
+        return unchanged;
+    }
+    return {prepare,solve,straight,line,curvature,profile,split,tangent,dist};
+}
+
+const engine=motorDeCantos();
+const version='0.2.1';
+const enumValue=e=&gt;e!=null&amp;&amp;e.value!==undefined?e.value:e;
+const xy=p=&gt;[Number(p.x),Number(p.y)];
+const pt=v=&gt;Number(v.toFixed(2)).toString().replace('.',',');
+const amount=(n,s,p)=&gt;n+' '+(n===1?s:p);
+function message(lines){
+    const win=Dialog.create('Canto contínuo');
+    win.initialWidth=460;
+    const g=win.addColumn().addGroup('');
+    for(const line of lines)g.addStaticText('',line).isFullWidth=true;
+    win.runModal();
+}
+function selectionOf(item){
+    const sub=item.getSubSelectionOfType(SubSelectionType.CurveNode);
+    if(!sub||sub.isEmpty||sub.itemCount===0){
+        if(item.subSelectionCount&gt;0){
+            const edge=item.getSubSelectionOfType(SubSelectionType.CurveEdge);
+            if(edge&amp;&amp;!edge.isEmpty)throw Error('Selecione os nós das pontas em vez do segmento.');
+            throw Error('Seleção parcial sem nós identificáveis. Use Mover ou selecione os nós outra vez.');
+        }
+        return [];
+    }
+    const out=[];
+    for(let k=0;k&lt;sub.itemCount;k++){
+        const point=sub.getItem(k);
+        if(!point||!Number.isInteger(point.nodeID)||point.nodeID&lt;0)
+            throw Error('Não identifiquei um dos nós. Selecione os pontos de novo.');
+        out.push(point);
+    }
+    if(!out.length)throw Error('Seleção de nós indisponível. Selecione os cantos de novo.');
+    return out;
+}
+function readAnchors(c,segments,ids){
+    // Os identificadores incluem as alças. O ponto final de uma curva fechada
+    // pode repetir o primeiro com outro identificador.
+    const map=new Map(),on=enumValue(CurveNodeType.OnCurve);
+    let anchor=0;
+    for(let i=0;i&lt;c.nodeCount;i++){
+        const cn=c.getNode(i);
+        if(enumValue(cn.type)!==on)continue;
+        if(anchor&gt;segments.length)throw Error('Há nós ambíguos no contorno.');
+        const k=c.isClosed&amp;&amp;anchor===segments.length?0:anchor;
+        const expected=k===segments.length?segments[k-1][3]:segments[k][0];
+        if(cn.position&amp;&amp;engine.dist(xy(cn.position),expected)&gt;1e-4)throw Error('O Affinity informou uma posição diferente para o nó.');
+        map.set(i,k);anchor++;
+    }
+    const out=new Set();
+    for(const id of ids){
+        if(!map.has(id))throw Error('Não identifiquei um ponto. Selecione o nó, sem as alças.');
+        out.add(map.get(id));
+    }
+    return out;
+}
+function readOne(node,sel,byPoint){
+    if(!node||(!node.isPolyCurveNode&amp;&amp;!node.isShapeNode)||node.isArtboardEnabled||node.pictureFrameEnabled)return null;
+    if(node.isLocked||node.isVisible===false||node.firstChild||node.enclosures?.length&gt;0)return null;
+    if(node.isShapeNode&amp;&amp;!node.shape?.isPlainRectangle)return null;
+    if((node.globalOpacity&gt;=0&amp;&amp;node.globalOpacity&lt;.99999)||(node.fillOpacity&gt;=0&amp;&amp;node.fillOpacity&lt;.99999))return null;
+    if(node.layerEffectsInterface?.hasActiveEffects||node.brushFillInterface?.descriptorCount&gt;1||node.lineStyleDescriptors?.length&gt;1)return null;
+    if(node.isPolyCurveNode&amp;&amp;node.curvesInterface.polyPolyCurves?.hasCorners)return null;
+    const original=node.polyCurve;
+    if(!original||!original.curveCount)throw Error('Converta uma cópia em curvas e tente novamente.');
+    const pc=original.clone(),toPage=node.baseToSpreadTransform,toLocal=node.spreadToBaseTransform;
+    if(!toPage||!toLocal)throw Error('A transformação da forma não está disponível.');
+    pc.transform(toPage);
+    let paths=[], straight=0, advanced=0, points=0;
+    for(const it of sel)if(!Number.isInteger(it.curveID)||it.curveID&lt;0||it.curveID&gt;=pc.curveCount)throw Error('Não identifiquei o contorno do nó.');
+    for(let i=0;i&lt;pc.curveCount;i++){
+        const c=pc.at(i);
+        const pieces=c.beziers.toArray().map(b=&gt;[b.start,b.c1,b.c2,b.end].map(xy));
+        if(!pieces.length)throw Error('Há um contorno vazio. Revise os nós soltos.');
+        const ids=sel.filter(t=&gt;t.curveID===i).map(t=&gt;t.nodeID);
+        const keep=!byPoint?null:ids.length?readAnchors(c,pieces,ids):new Set();
+        if(keep)points+=keep.size;
+        const p=engine.prepare(pieces,c.isClosed,keep);
+        straight+=p.straightCount;advanced+=p.softCount;
+        paths.push(p);
+    }
+    return {node,pc,toPage,toLocal,paths,straight,advanced,points};
+}
+function gather(doc){
+    const selection=doc.selection,entries=[];
+    let byPoint=false;
+    if(!selection||!selection.length)return null;
+    for(let i=0;i&lt;selection.length;i++){
+        const item=selection.at(i),ids=selectionOf(item);
+        if(ids.length)byPoint=true;
+        entries.push({node:item.node,ids});
+    }
+    let straight=0,advanced=0,points=0,skipped=0,targets=[],extent=0,shortEdge=Infinity;
+    for(const e of entries){
+        if(byPoint&amp;&amp;!e.ids.length)continue;
+        const t=readOne(e.node,e.ids,byPoint);
+        if(!t||(!t.straight&amp;&amp;!t.advanced)){skipped++;continue}
+        targets.push(t);straight+=t.straight;advanced+=t.advanced;points+=t.points;
+        for(const path of t.paths){
+            for(const edge of path.E)extent=Math.max(extent,edge.L);
+            for(const j of path.joints){
+                const n=path.E.length;
+                if(j.curved&amp;&amp;t.straight)continue;
+                shortEdge=Math.min(shortEdge,path.E[j.i].L,path.E[(j.i+n-1)%n].L);
+            }
+        }
+    }
+    return {targets,straight,advanced,points,byPoint,skipped,extent,shortEdge};
+}
+function buildCopy(t,result){
+    const pc=PolyCurve.create();
+    for(let i=0;i&lt;result.paths.length;i++){
+        const p=result.paths[i];
+        if(!p.changed){pc.addCurve(t.pc.at(i).clone());continue}
+        const cb=CurveBuilder.create();
+        const start=p.cubics[0][0];
+        cb.beginXY(start[0],start[1]);
+        for(let k=0;k&lt;p.cubics.length;k++){
+            const c=p.cubics[k];
+            if(engine.straight(c)){
+                if(!p.closed||k!==p.cubics.length-1||engine.dist(c[3],start)&gt;1e-7)cb.lineToXY(c[3][0],c[3][1]);
+            }else cb.addBezierXY(c[1][0],c[1][1],c[2][0],c[2][1],c[3][0],c[3][1]);
+        }
+        if(p.closed)cb.close();
+        pc.addCurve(cb.createCurve());
+    }
+    pc.transform(t.toLocal);
+    const n=t.node;
+    const def=PolyCurveNodeDefinition.create(pc,n.brushFillDescriptor,n.penFillDescriptor,
+        n.lineStyleDescriptor,n.transparencyFillDescriptor);
+    def.transform=t.toPage;
+    def.userDescription=(n.userDescription||n.description||'Forma')+' · Canto contínuo';
+    const add=AddChildNodesCommandBuilder.create();
+    add.setInsertionTarget(n);
+    add.setInsertionMode(InsertionMode.Behind);
+    add.forcePixelAlignment=false;
+    add.addPolyCurveNode(def);
+    return add;
+}
+function compound(doc,operations,preview){
+    const b=CompoundCommandBuilder.create();
+    for(let i=0;i&lt;operations.length;i++){
+        const op=operations[i];
+        const insert=buildCopy(op.t,op.result);
+        insert.clearCurrentSelection=!preview&amp;&amp;i===0;
+        insert.appendCurrentSelection=!preview&amp;&amp;i&gt;0;
+        b.addCommand(insert.createCommand(!preview));
+    }
+    // Somente depois de preparar todas as cópias, oculta os originais
+    // no mesmo comando reversível. Nunca apaga um objeto.
+    const originals=Selection.create(doc,operations.map(o=&gt;o.t.node));
+    if(originals.length!==operations.length)throw Error('A seleção mudou. Selecione as formas novamente.');
+    b.addCommand(DocumentCommand.createSetVisibility(originals,false));
+    return b.createCommand();
+}
+function compute(data,r,s,curves){
+    const ops=[];
+    let count=0,limited=0,minR=r,missed=data.skipped;
+    for(const t of data.targets){
+        if(!curves&amp;&amp;!t.straight)continue;
+        const result=engine.solve(t.paths,r,s,curves);
+        if(!result.count){missed++;continue}
+        ops.push({t,result});count+=result.count;
+        if(result.restricted){minR=Math.min(minR,result.actual);limited++}
+    }
+    const status=[];
+    if(!r)status.push('Raio zero. A forma continua igual.');
+    else if(!count&amp;&amp;data.advanced&amp;&amp;!curves)status.push('Ative a opção de curvas para ver o resultado.');
+    else if(!count)status.push('Sem ajuste seguro. Reduza o raio ou escolha outros nós.');
+    else{
+        status.push(amount(count,'canto','cantos')+' em '+amount(ops.length,'forma','formas'));
+        if(limited)status.push((ops.length&gt;1?'Menor raio':'Raio aplicado')+' de '+pt(minR)+' px');
+        if(missed)status.push(amount(missed,'item mantido','itens mantidos'));
+    }
+    return {ops,status:status.join('  ·  ')};
+}
+function show(doc,data){
+    const win=Dialog.create('Canto contínuo');
+    win.initialWidth=445;
+    const column=win.addColumn();
+    const group=column.addGroup(data.byPoint?'Só nos nós selecionados':'Todos os cantos compatíveis');
+    const choice=Math.min(data.shortEdge*.29,data.extent*.12);
+    const first=choice&gt;=5?Math.round(choice):Math.max(.01,Math.round(choice*100)/100);
+    const radius=group.addUnitValueEditor('Raio',UnitType.Pixel,doc.units,first,0,Math.max(1,Math.ceil(data.extent)));
+    radius.setPrecision(2);radius.showPopupSlider=true;
+    const soft=group.addUnitValueEditor('Suavização (%)',UnitType.Number,UnitType.Number,60,0,100);
+    soft.setPrecision(0);soft.showPopupSlider=true;
+    const include=data.advanced?group.addCheckBox('Incluir encontros com curvas',false):null;
+    const status=group.addStaticText('','Prévia');
+    status.isFullWidth=true;
+    group.addStaticText('','O original ficará oculto no painel Camadas.').isFullWidth=true;
+    let busy=false,reason='',lastKey='',shown=null;
+    const read=()=&gt;[Number(radius.value),Number(soft.value)/100,!!(include&amp;&amp;include.value)];
+    const update=()=&gt;{
+        if(busy)return true;
+        busy=true;
+        try{
+            const input=read(),key=input.join('/');
+            if(key===lastKey&amp;&amp;shown)return true;
+            doc.clearPreviews();shown=null;
+            const out=compute(data,...input);
+            if(out.ops.length){
+                if(doc.executeCommand(compound(doc,out.ops,true),true)===false)throw Error('O Affinity não conseguiu criar a prévia.');
+            }
+            status.text=out.status;
+            reason='';lastKey=key;shown=out;
+            return true;
+        }catch(e){
+            reason=String(e.message||e);shown=null;
+            doc.clearPreviews();
+            status.text='Prévia indisponível. Nenhuma alteração será aplicada.';
+            return true;
+        }finally{busy=false}
+    };
+    win.onControlValueChangedHandler=update;
+    let ok=false;
+    try{
+        update();
+        ok=enumValue(win.runModal())===enumValue(DialogResult.Ok);
+        if(ok)update();
+    }finally{
+        busy=true;
+        doc.clearPreviews();
+    }
+    if(!ok)return;
+    if(reason||!shown)throw Error(reason||'Prévia indisponível.');
+    if(!shown.ops.length)return;
+    if(doc.executeCommand(compound(doc,shown.ops,false),false)===false)throw Error('Não foi possível concluir. Confira o painel Camadas.');
+    console.log('Canto contínuo '+version+' · '+shown.status);
+}
+function main(){
+    try{
+        const doc=Document.current;
+        if(!doc){message(['Abra um documento e selecione uma forma.']);return}
+        const data=gather(doc);
+        if(!data){message(['Selecione um retângulo ou um desenho com a Caneta.','Para mudar só um canto, selecione o nó com a ferramenta Nó.']);return}
+        if(!data.targets.length){
+            message(data.byPoint?['Escolha um nó com mudança de direção.','Pontas abertas e junções já suaves ficam intactas.']:
+                ['Selecione uma curva com quinas ou um retângulo sem raio.','Use a camada vetorial, fora de máscaras e efeitos.','Se preciso, converta uma cópia da forma em curvas.']);return
+        }
+        show(doc,data);
+    }catch(e){
+        const detail=String(e.message||e);
+        console.log('Canto contínuo '+version+' · '+String(e.stack||e));
+        message(['Não consegui concluir o ajuste.',detail.slice(0,64),detail.slice(64,128),'Os detalhes estão no log do Editor de scripts.'].filter(Boolean));
+    }
+}
+main();
+})();
+</textarea></details>
+<footer>Canto contínuo &nbsp; · &nbsp; MIT license &nbsp; · &nbsp; The examples work offline.</footer>
+</main>
+<script>
+'use strict';
+// Geometria em pixels do documento. Cada trecho é uma Bézier cúbica.
+// Canto entre retas: transições de curvatura progressiva, arco e transição.
+// Nenhum acesso a camadas, arquivos, rede ou serviços externos neste módulo.
+function motorDeCantos(){
+    const PI=Math.PI, EPS=1e-8;
+    const add=(a,b)=>[a[0]+b[0],a[1]+b[1]], sub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
+    const times=(v,t)=>[t*v[0],t*v[1]], go=(p,u,d)=>add(p,times(u,d));
+    const dot=(u,v)=>u[0]*v[0]+u[1]*v[1], cross=(u,v)=>u[0]*v[1]-u[1]*v[0];
+    const len=u=>Math.hypot(u[0],u[1]), dist=(a,b)=>len(sub(a,b));
+    const unit=u=>len(u)>EPS?times(u,1/len(u)):null;
+    const angle=(u,v)=>Math.atan2(cross(u,v),dot(u,v));
+    const rotate=(u,t)=>[u[0]*Math.cos(t)-u[1]*Math.sin(t),u[1]*Math.cos(t)+u[0]*Math.sin(t)];
+    const mix=(a,b,t)=>go(a,sub(b,a),t);
+    const line=(a,b)=>[a,mix(a,b,1/3),mix(a,b,2/3),b];
+    const finite=v=>Number.isFinite(v[0])&&Number.isFinite(v[1]);
+    function straight(c){
+        const d=sub(c[3],c[0]),h=len(d);
+        if(h<=EPS)return false;
+        const a=sub(c[1],c[0]),b=sub(c[2],c[0]),tol=Math.max(1e-8,h*1e-9)*h;
+        return Math.abs(cross(a,d))<=tol&&Math.abs(cross(b,d))<=tol&&
+            dot(a,d)>=-tol&&dot(b,d)<=h*h+tol&&dot(a,d)<=dot(b,d)+tol;
+    }
+    function split(c,t){
+        const a=mix(c[0],c[1],t), b=mix(c[1],c[2],t), d=mix(c[2],c[3],t);
+        const e=mix(a,b,t), f=mix(b,d,t), p=mix(e,f,t);
+        return [[c[0],a,e,p],[p,f,d,c[3]]];
+    }
+    function portion(e,a,b){
+        if(a<=0&&b>=1)return e.c;
+        if(e.isLine)return line(mix(e.c[0],e.c[3],a),mix(e.c[0],e.c[3],b));
+        const c=b<1?split(e.c,b)[0]:e.c;
+        return a>0?split(c,a/b)[1]:c;
+    }
+    function tangent(c,last){
+        const a=last?3:0,d=last?-1:1;
+        for(let j=1;j<=3;j++){
+            let u=unit(times(sub(c[a+d*j],c[a]),d));
+            if(u)return u;
+        }
+        return null;
+    }
+    function curvature(c,last){
+        const a=last?3:0,d=last?-1:1;
+        const v=times(sub(c[a+d],c[a]),d),acc=sub(c[a+2*d],c[a+d]);
+        const L=len(v);
+        return L<EPS?NaN:(2/3)*cross(v,acc)/(L*L*L);
+    }
+    // Integração de Gauss-Legendre para comprimento de arco e espiral de Euler.
+    const X=[.1834346424956498,.525532409916329,.7966664774136267,.9602898564975363];
+    const W=[.362683783378362,.3137066458778873,.2223810344533745,.1012285362903763];
+    function integral(f,a,b){
+        const mid=(a+b)/2,half=(b-a)/2;
+        let z=0;
+        for(let i=0;i<4;i++)z+=W[i]*(f(mid-X[i]*half)+f(mid+X[i]*half));
+        return z*half;
+    }
+    function edge(c){
+        if(c.length!==4||!c.every(finite))throw Error('Há coordenadas inválidas no traçado.');
+        const isLine=straight(c);
+        if(isLine)return {c,isLine,L:dist(c[0],c[3])};
+        const d0=sub(c[1],c[0]), d1=sub(c[2],c[1]),d2=sub(c[3],c[2]);
+        const speed=t=>{const z=1-t;return 3*Math.hypot(z*z*d0[0]+2*z*t*d1[0]+t*t*d2[0],z*z*d0[1]+2*z*t*d1[1]+t*t*d2[1])};
+        const lengths=[0];
+        for(let i=0;i<8;i++)lengths.push(lengths[i]+integral(speed,i/8,(i+1)/8));
+        return {c,isLine,L:lengths[8],speed,lengths};
+    }
+    function arcT(e,s){
+        if(s<=0)return 0;
+        if(s>=e.L)return 1;
+        if(e.isLine)return s/e.L;
+        let k=0;
+        while(k<7&&e.lengths[k+1]<s)k++;
+        const x0=k/8;
+        let lo=x0,hi=(k+1)/8;
+        for(let i=0;i<31;i++){
+            const m=(lo+hi)*.5;
+            if(e.lengths[k]+integral(e.speed,x0,m)<s)lo=m;
+            else hi=m;
+        }
+        return (lo+hi)/2;
+    }
+    // Ajusta as alças para casar tangentes e curvaturas nas duas extremidades.
+    function fit(p,q,u,v,k0,k1,h,j){
+        const a=cross(u,v), D=sub(q,p), L=len(D), b=cross(u,D), d=cross(D,v);
+        if(!Number.isFinite(k0+k1)||L<EPS)return null;
+        for(let it=0;it<15;it++){
+            const f=1.5*k0*h*h+a*j-b,g=1.5*k1*j*j+a*h-d;
+            if(Math.max(Math.abs(f),Math.abs(g))<2e-12*L)break;
+            const h00=3*k0*h,h11=3*k1*j,det=h00*h11-a*a;
+            if(Math.abs(det)<1e-15)return null;
+            h-=(h11*f-a*g)/det;
+            j-=(h00*g-a*f)/det;
+            if(h<=0||j<=0||h>L||j>L)return null;
+        }
+        if(Math.abs(1.5*k0*h*h+a*j-b)+Math.abs(1.5*k1*j*j+a*h-d)>1e-8*L)return null;
+        const c=[p,go(p,u,h),go(q,v,-j),q];
+        if(dot(sub(c[2],c[1]),D)<-1e-9*L*L)return null;
+        return c;
+    }
+    function spiral(beta,arcK){
+        // Raio unitário. A fase cresce quadraticamente ao longo da transição.
+        const C=t=>[2*beta*integral(x=>Math.cos(beta*x*x),0,t),2*beta*integral(x=>Math.sin(beta*x*x),0,t)];
+        const v=t=>[Math.cos(beta*t*t),Math.sin(beta*t*t)];
+        const stops=beta>1?[0,.69,1]:[0,1];
+        let pieces=[];
+        for(let i=1;i<stops.length;i++){
+            let a=stops[i-1],b=stops[i],h=2*beta*(b-a)/3;
+            let result=fit(C(a),C(b),v(a),v(b),a,b===1?arcK:b,h,h);
+            if(!result)return null;
+            pieces.push(result);
+        }
+        return {pieces,end:C(1)};
+    }
+    function profile(a,s){
+        const beta=a*s/2, arc=a*(1-s), n=arc>1e-9?Math.ceil(arc/(PI/2)-1e-10):0;
+        const step=n?arc/n:0,arcK=1-Math.pow(Math.sin(step/4),4);
+        const transition=beta>1e-9?spiral(beta,arcK):{end:[0,0],pieces:[]};
+        if(!transition)return null;
+        const offset=transition.end[1]+Math.cos(beta);
+        const along=offset*Math.tan(a/2);
+        const trim=along+transition.end[0]-Math.sin(beta);
+        const before=[-trim,0], after=times([Math.cos(a),Math.sin(a)],trim);
+        const fromStart=p=>add(before,p);
+        const fromEnd=p=>go(go(after,[Math.cos(a),Math.sin(a)],-p[0]),[-Math.sin(a),Math.cos(a)],p[1]);
+        const parts=transition.pieces.map(c=>c.map(fromStart));
+        let at=fromStart(transition.end);
+        const center=[-along,offset], h=4/3*Math.tan(step/4);
+        for(let i=0;i<n;i++){
+            const t=beta+i*step, f=t+step;
+            const end=i===n-1?fromEnd(transition.end):add(center,[Math.sin(f),-Math.cos(f)]);
+            parts.push([at,go(at,[Math.cos(t),Math.sin(t)],h),go(end,[Math.cos(f),Math.sin(f)],-h),end]);
+            at=end;
+        }
+        for(let i=transition.pieces.length-1;i>=0;--i)parts.push(transition.pieces[i].slice().reverse().map(fromEnd));
+        return {trim,parts};
+    }
+    function prepare(raw,closed,chosen){
+        if(!raw.length)throw Error('Há um traçado vazio.');
+        const E=raw.map(edge),n=E.length;
+        let joints=[],softCount=0,straightCount=0;
+        for(let i=0;i<n;i++){
+            const left=E[(i+n-1)%n],right=E[i];
+            if(!i&&!closed)continue;
+            if(dist(left.c[3],right.c[0])>1e-5)throw Error('O traçado tem um trecho desconectado.');
+            if(chosen&&!chosen.has(i))continue;
+            const u=tangent(left.c,true),v=tangent(right.c,false);
+            if(!u||!v||Math.min(left.L,right.L)<1e-5)continue;
+            const turn=angle(u,v);
+            if(Math.abs(turn)<PI/90||Math.abs(turn)>PI*175/180)continue;
+            const curved=!left.isLine||!right.isLine;
+            if(curved)softCount++;else straightCount++;
+            joints.push({i,u,v,turn,curved});
+        }
+        return {E,closed,joints,straightCount,softCount};
+    }
+    function connect(a,b,j,prof,s){
+        const u=tangent(a,true)||j.u,v=tangent(b,false)||j.v;
+        if(!u||!v)return null;
+        const theta=angle(u,v),start=a[3],end=b[0];
+        if(theta*j.turn<=0||Math.abs(theta-j.turn)>.54||Math.abs(theta)<.025||Math.abs(theta)>3.08)return null;
+        const cr=cross(u,v),d=sub(end,start);
+        const x=cross(d,v)/cr,y=cross(u,d)/cr;
+        if(Math.min(x,y)<1e-7||Math.max(x,y)>2*Math.min(x,y))return null;
+        if(j.curved)prof=profile(Math.abs(theta),s);
+        if(!prof)return null;
+        const corner=go(start,u,x);
+        const f=Math.cos(theta),g=Math.sin(Math.abs(theta));
+        // A transformação local também cobre cantos internos e espelhamentos.
+        const map=p=>{
+            const Y=p[1]/g, X=p[0]-f*Y;
+            return go(go(corner,u,X*x/prof.trim),v,Y*y/prof.trim);
+        };
+        const out=prof.parts.map(c=>c.map(map));
+        out[0][0]=start;out[out.length-1][3]=end;
+        for(let k=1;k<out.length;k++)out[k][0]=out[k-1][3];
+        if(j.curved&&s>0){
+            const last=out.length-1;
+            for(const k of [0,last]){
+                const c=out[k];
+                let repl=fit(c[0],c[3],tangent(c,false),tangent(c,true),
+                    k===0?curvature(a,true):curvature(c,false),
+                    k===last?curvature(b,false):curvature(c,true),
+                    dist(c[0],c[1]),dist(c[2],c[3]));
+                if(!repl)return null;
+                out[k]=repl;
+            }
+        }
+        return out;
+    }
+    function plan(path,s,curves){
+        const n=path.E.length, joins=new Array(n).fill(null);
+        let bound=Infinity,count=0,excluded=0;
+        for(const j of path.joints){
+            if(j.curved&&!curves)continue;
+            let prof=profile(Math.abs(j.turn),s);
+            if(!prof){excluded++;continue}
+            joins[j.i]={j,prof};count++;
+        }
+        for(let i=0;i<n;i++){
+            let A=joins[i],B=joins[(i+1)%n];
+            const sum=(A?A.prof.trim:0)+(B?B.prof.trim:0);
+            if(sum>0)bound=Math.min(bound,path.E[i].L/sum);
+        }
+        return {path,joins,bound,count,excluded};
+    }
+    function render(job,r){
+        const {joins,path}=job,E=path.E,n=E.length;
+        if(!job.count||r<=0)return {closed:path.closed,cubics:E.map(e=>e.c),changed:false};
+        // A margem mínima conserva a tangente quando dois cantos se encontram.
+        const inner=E.map((e,i)=>{
+            const q=joins[i],d=joins[(i+1)%n];
+            const a=q?r*q.prof.trim:0,b=d?r*d.prof.trim:0;
+            return portion(e,a?arcT(e,a):0,b?arcT(e,e.L-b):1);
+        });
+        const cubics=[];
+        for(let i=0;i<n;i++){
+            const m=(i+1)%n, joint=joins[m];
+            if(!E[i].isLine||dist(inner[i][0],inner[i][3])>1e-7)cubics.push(inner[i]);
+            if(!joint)continue;
+            let newC=connect(inner[i],inner[m],joint.j,joint.prof,job.soft);
+            if(!newC)return null;
+            for(const c of newC)cubics.push(c);
+        }
+        return {closed:path.closed,cubics,changed:true};
+    }
+    function flatten(c,tol,samples,depth){
+        const d=sub(c[3],c[0]),h=len(d);
+        const err=Math.max(Math.abs(cross(d,sub(c[1],c[0]))),Math.abs(cross(d,sub(c[2],c[0]))));
+        if(depth>=10||(h>EPS&&err<=h*tol&&dot(sub(c[2],c[1]),d)>=-tol*h)){
+            samples.push(c[3]);return;
+        }
+        const halves=split(c,.5);
+        flatten(halves[0],tol,samples,depth+1);flatten(halves[1],tol,samples,depth+1);
+    }
+    function polygon(cubics,tol){
+        const pts=[cubics[0][0]];
+        for(const c of cubics){
+            if(straight(c))pts.push(c[3]);else flatten(c,tol,pts,0);
+        }
+        return pts;
+    }
+    function area(P){
+        let z=0;
+        for(let i=2;i<P.length;i++)z+=cross(sub(P[i-1],P[0]),sub(P[i],P[0]));
+        return z/2;
+    }
+    function inside(p,P){
+        let yes=false;
+        for(let i=1;i<P.length;i++){
+            const a=P[i-1],b=P[i];
+            if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<a[0]+(p[1]-a[1])*(b[0]-a[0])/(b[1]-a[1]))yes=!yes;
+        }
+        return yes;
+    }
+    function cuts(a,b){
+        const u=sub(a.q,a.p),v=sub(b.q,b.p),d=sub(b.p,a.p);
+        const det=cross(u,v);
+        if(Math.abs(det)<1e-13)return false;
+        const t=cross(d,v)/det,s=cross(d,u)/det;
+        return t>1e-8&&t<1-1e-8&&s>1e-8&&s<1-1e-8;
+    }
+    function safe(paths,before,tolerance){
+        const after=paths.map(x=>polygon(x.cubics,tolerance));
+        const edges=[];
+        for(let k=0;k<paths.length;k++){
+            const P=after[k],orig=before[k];
+            if(paths[k].closed&&paths[k].changed){
+                if(area(orig)*area(P)<=0)return false;
+                for(let j=0;j<paths.length;j++)if(j!==k&&paths[j].closed&&
+                    inside(before[j][0],orig)!==inside(after[j][0],P))return false;
+            }
+            for(let i=1;i<P.length;i++){
+                const p=P[i-1],q=P[i];
+                if(!finite(p)||!finite(q))return false;
+                edges.push({k,i,p,q,min:Math.min(p[0],q[0]),max:Math.max(p[0],q[0]),
+                    top:Math.min(p[1],q[1]),bottom:Math.max(p[1],q[1])});
+            }
+        }
+        edges.sort((a,b)=>a.min-b.min);
+        for(let i=0;i<edges.length;i++){
+            const a=edges[i];
+            for(let j=i+1;j<edges.length&&edges[j].min<=a.max;j++){
+                const b=edges[j];
+                if(a.top>b.bottom||b.top>a.bottom||(!paths[a.k].changed&&!paths[b.k].changed))continue;
+                if(a.k===b.k&&Math.abs(a.i-b.i)<=1)continue;
+                if(cuts(a,b))return false;
+            }
+        }
+        return true;
+    }
+    function solve(paths,r,s,curves){
+        if(!Number.isFinite(r)||!Number.isFinite(s)||r<0||s<0||s>1)throw Error('Confira o raio e a suavização.');
+        let jobs=paths.map(p=>Object.assign(plan(p,s,curves),{soft:s}));
+        let n=0,bound=r,excluded=0;
+        for(const j of jobs){
+            n+=j.count;excluded+=j.excluded;
+            if(j.count)bound=Math.min(bound,j.bound*(j.joins.some(a=>a&&a.j.curved) ? .998 : 1));
+        }
+        const unchanged={count:0,excluded:n+excluded,actual:0,paths:null};
+        if(!n||!r||bound<1e-5)return unchanged;
+        const tol=Math.min(.06,Math.max(.0005,bound*.003));
+        const original=paths.map(p=>polygon(p.E.map(e=>e.c),tol));
+        let current=bound,fail=0;
+        for(let k=0;k<9;k++){
+            const proposed=jobs.map(j=>render(j,current));
+            if(proposed.every(Boolean)&&safe(proposed,original,tol)){
+                return {paths:proposed,count:n,actual:current,excluded,restricted:!!fail||current<r-1e-7};
+            }
+            fail++;current*=.72;
+        }
+        return unchanged;
+    }
+    return {prepare,solve,straight,line,curvature,profile,split,tangent,dist};
+}
+
+function desenhosDeTreino(motor){
+    const points=[[0,0],[228,0],[204,48],[60,48],[60,96],[192,96],[168,144],[60,144],[60,192],[228,192],[204,240],[0,240]];
+    const rect=[[0,0],[280,0],[280,170],[0,170]];
+    const closed=v=>v.map((p,i)=>motor.line(p,v[(i+1)%v.length]));
+    const leaf=[[[0,0],[0,100],[100,200],[200,200]],[[200,200],[200,100],[100,0],[0,0]]];
+    return [
+      {name:'Icon',raw:closed([[0,0],[100,0],[100,100],[0,100]]),w:100,h:100,ids:[0,1,2,3],adv:false,icone:true},
+      {name:'Letter E',raw:closed(points),w:228,h:240,ids:[0,3,4,7,8,11],adv:false},
+      {name:'Rectangle',raw:closed(rect),w:280,h:170,ids:[0,2],adv:false},
+      {name:'Leaf',raw:leaf,w:200,h:200,ids:[0],adv:true}
+    ];
+}
+function vetorSVG(m,cubics,dx=0,dy=0){
+    const point=p=>[p[0]+dx,p[1]+dy].map(t=>Number(t.toFixed(5))).join(' ');
+    return 'M '+point(cubics[0][0])+' '+cubics.map((c,i)=>{
+        if(m.straight(c))return i===cubics.length-1?'':'L '+point(c[3]);
+        return 'C '+point(c[1])+' '+point(c[2])+' '+point(c[3]);
+    }).join(' ')+' Z';
+}
+
+const $=id=>document.getElementById(id), motor=motorDeCantos(),figs=desenhosDeTreino(motor);
+const picks=Array.from(document.querySelectorAll('[data-fig]'));
+let selected=0,all=false,comparing=false;
+const presets=figs.map(f=>f.ids.slice());
+function render(){
+ const f=figs[selected],r=Number($('r').value),s=Number($('s').value);
+ const keep=all?null:new Set(f.ids),p=motor.prepare(f.raw,true,keep);
+ const result=motor.solve([p],r,s/100,f.adv);
+ const curves=!comparing&&result.paths?result.paths[0].cubics:f.raw;
+ $('compare').setAttribute('aria-pressed',String(comparing));
+ $('compare').textContent=comparing?'Show adjustment':'Show original';
+ const semGuias=comparing||(f.icone&&all);
+ $('points').hidden=!!semGuias;
+ $('original').style.display=semGuias?'none':'';
+ $('pena').style.display=f.icone?'':'none';
+ $('arc').setAttribute('aria-pressed',String(!comparing&&s===0));
+ $('smooth').setAttribute('aria-pressed',String(!comparing&&s===60));
+ $('art').setAttribute('aria-label',f.name+(comparing?' (original)':' with current settings'));
+ $('nr').textContent=r+' px';$('ns').textContent=s+'%';
+ $('all').setAttribute('aria-pressed',String(all));
+ $('some').setAttribute('aria-pressed',String(!all));
+ picks.forEach((b,i)=>b.setAttribute('aria-pressed',String(selected===i)));
+ $('mark').setAttribute('d',vetorSVG(motor,curves));
+ $('mark').setAttribute('fill',['#153c39','#153c39','#494c99','#946027'][selected]);
+ $('original').setAttribute('d',vetorSVG(motor,f.raw));
+ const w=$('plot').clientWidth,h=$('plot').clientHeight;
+ const scale=Math.min((w-48)/f.w,(h-48)/f.h);
+ $('art').setAttribute('viewBox',[-(w/scale-f.w)/2,-(h/scale-f.h)/2,w/scale,h/scale].join(' '));
+ [...$('points').children].forEach((b,k)=>{
+  b.style.left=(w/2+(f.raw[k][0][0]-f.w/2)*scale)+'px';
+  b.style.top=(h/2+(f.raw[k][0][1]-f.h/2)*scale)+'px';
+  b.setAttribute('aria-pressed',String(all||f.ids.includes(k)));
+ });
+ const limited=result.restricted?' · Applied radius '+Number(result.actual.toFixed(2)).toLocaleString('en-US')+' px':'';
+ $('hint').textContent=comparing||!r?'Original drawing':
+   !all&&!f.ids.length?'Choose a node or click All.':
+   !result.count?'No safe adjustment. Try a smaller radius.':
+   result.count+' of '+f.raw.length+' corners'+limited;
+}
+// Uma passagem de 0% a 60%. Só começa com um clique e reutiliza o motor do script.
+let frame=null, elapsed=0, started=null;
+function finishPlayback(){
+ if(frame!==null)window.cancelAnimationFrame(frame);
+ frame=null;elapsed=0;started=null;
+ $('play').textContent='Animate';
+ $('play').setAttribute('aria-pressed','false');
+}
+function advance(now){
+ if(started===null)started=now-elapsed;
+ elapsed=now-started;
+ const t=Math.min(1,Math.max(0,(elapsed-350)/3300));
+ const percent=String(Math.round(30-30*Math.cos(Math.PI*t)));
+ if(percent!==$('s').value){$('s').value=percent;render()}
+ if(t<1)frame=window.requestAnimationFrame(advance);
+ else finishPlayback();
+}
+$('play').onclick=()=>{
+ if(frame!==null){
+  window.cancelAnimationFrame(frame);frame=null;started=null;
+  $('play').textContent='Resume';
+  $('play').setAttribute('aria-pressed','false');
+  return;
+ }
+ if(!elapsed){comparing=false;$('s').value='0';render()}
+ $('play').textContent='Pause';
+ $('play').setAttribute('aria-pressed','true');
+ frame=window.requestAnimationFrame(advance);
+};
+
+function inicio(f){
+ all=!!f.icone;
+ f.ids=presets[selected].slice();
+ $('r').value=f.icone?'26':'14'; $('s').value='60';
+}
+function change(index){
+ finishPlayback();
+ if($('points').children.length){
+  figs[selected].estado={r:$('r').value,s:$('s').value,all};
+ }
+ selected=index;comparing=false;
+ const ultimo=figs[index].estado;
+ if(ultimo){$('r').value=ultimo.r;$('s').value=ultimo.s;all=ultimo.all}
+ else inicio(figs[index]);
+ $('points').replaceChildren();
+ const f=figs[index];
+ f.raw.forEach((x,k)=>{
+   const b=document.createElement('button');
+   b.className='node';b.setAttribute('aria-label','Corner '+(k+1));
+   b.onclick=()=>{
+    finishPlayback();
+    if(all){f.ids=f.raw.map((e,i)=>i);all=false}
+    f.ids=f.ids.includes(k)?f.ids.filter(i=>k!==i):f.ids.concat(k);
+    render();
+   };
+   $('points').appendChild(b);
+ });
+ render();
+}
+$('copy').onclick=async()=>{
+ let success=false;
+ try{await navigator.clipboard.writeText($('code').value);success=true}catch(e){
+   $('source').open=true;$('code').focus();$('code').select();
+   try{success=document.execCommand('copy')}catch(e){}
+   if(success){$('source').open=false;$('copy').focus()}
+ }
+ $('msg').textContent=success?'Copied. Paste into the Script Editor.':'Code selected at the bottom of the page. Press ⌘ C.';
+ if(!success)$('source').scrollIntoView({block:'center'});
+};
+$('logo').setAttribute('d',vetorSVG(motor,motor.solve([motor.prepare(figs[0].raw,true,null)],26,.6,false).paths[0].cubics));
+picks.forEach((b,i)=>b.onclick=()=>change(i));
+function showAdjustment(){finishPlayback();comparing=false;render()}
+$('all').onclick=()=>{all=true;showAdjustment()};
+$('some').onclick=()=>{all=false;showAdjustment()};
+$('s').oninput=showAdjustment;$('r').oninput=showAdjustment;
+$('compare').onclick=()=>{finishPlayback();comparing=!comparing;render()};
+$('arc').onclick=()=>{$('s').value='0';showAdjustment()};
+$('smooth').onclick=()=>{$('s').value='60';showAdjustment()};
+$('reset').onclick=()=>{
+ inicio(figs[selected]);showAdjustment();
+};
+function exportarSVG(){
+ if(frame!==null)$('play').onclick();
+ const f=figs[selected],mark=$('mark');
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+f.w+'" height="'+f.h+
+   '" viewBox="0 0 '+f.w+' '+f.h+'"><path fill="'+mark.getAttribute('fill')+
+   '" d="'+mark.getAttribute('d')+'"/>'+(f.icone?$('pena').innerHTML:'')+'</svg>';
+ const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
+ const link=document.createElement('a');
+ link.href=url;
+ link.download='canto-continuo-'+['icon','letter-e','rectangle','leaf'][selected]+
+   (comparing||mark.getAttribute('d')===$('original').getAttribute('d')?'-original':'')+'.svg';
+ document.body.appendChild(link);
+ link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+$('save').onclick=exportarSVG;
+change(0);
+window.addEventListener('resize',render);
+</script>
+</html>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="346" viewBox="0 0 1500 346" role="img" aria-labelledby="titulo desc" xml:lang="en">
+<title id="titulo">The icon and button at interface scale</title>
+<desc id="desc">Both examples use the same icon and New sketch button. The pair on the left has 0% smoothing and the pair on the right has 60%.</desc>
+<rect x="0" y="0" width="1500" height="346" fill="#F3F4ED"/>
+<g transform="translate(0 0) scale(1)" >
+<g transform="translate(100 77) scale(1.16)" >
+<path d="M26 0L74 0C88.3594 0 100 11.6406 100 26L100 74C100 88.3594 88.3594 100 74 100L26 100C11.6406 100 0 88.3594 0 74L0 26C0 11.6406 11.6406 0 26 0Z" fill="#153C39"/>
+<g transform="rotate(45 50 50)"><path d="M34.5 36H65.5L73 58.5C63 65 56.5 74.5 51.5 88V61.81A6 6 0 1 0 48.5 61.81V88C43.5 74.5 37 65 27 58.5Z" fill="#FEFFF5"/><path d="M34.5 31V22C34.5 15 37 12.5 44 12.5H56C63 12.5 65.5 15 65.5 22V31Z" fill="#C9F98D"/></g>
+</g>
+<g transform="translate(258 77) scale(1)" >
+<path fill="#153C39" d="M34 0L358 0C376.77768 0 392 15.22232 392 34L392 82C392 100.77768 376.77768 116 358 116L34 116C15.22232 116 0 100.77768 0 82L0 34C0 15.22232 15.22232 0 34 0Z"/>
+<path d="M46 58H78M62 42V74" stroke="#C9F98D" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+<text x="105" y="70" text-anchor="start" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="38" font-weight="520" fill="#FEFFF5" letter-spacing="-0.7">New sketch</text>
+</g>
+<text x="375" y="282" text-anchor="middle" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="36" font-weight="550" fill="#153C39" letter-spacing="-0.7">Circular · 0%</text>
+</g>
+<g transform="translate(750 0) scale(1)" >
+<g transform="translate(100 77) scale(1.16)" >
+<path d="M39.11677 0L60.88323 0C68.56951 0 77.41367 0 84.84906 3.78852C89.74128 6.28123 93.71877 10.25872 96.21148 15.15094C100 22.58633 100 31.43049 100 39.11677L100 60.88323C100 68.56951 100 77.41367 96.21148 84.84906C93.71877 89.74128 89.74128 93.71877 84.84906 96.21148C77.41367 100 68.56951 100 60.88323 100L39.11677 100C31.43049 100 22.58633 100 15.15094 96.21148C10.25872 93.71877 6.28123 89.74128 3.78852 84.84906C0 77.41367 0 68.56951 0 60.88323L0 39.11677C0 31.43049 0 22.58633 3.78852 15.15094C6.28123 10.25872 10.25872 6.28123 15.15094 3.78852C22.58633 0 31.43049 0 39.11677 0Z" fill="#153C39"/>
+<g transform="rotate(45 50 50)"><path d="M34.5 36H65.5L73 58.5C63 65 56.5 74.5 51.5 88V61.81A6 6 0 1 0 48.5 61.81V88C43.5 74.5 37 65 27 58.5Z" fill="#FEFFF5"/><path d="M34.5 31V22C34.5 15 37 12.5 44 12.5H56C63 12.5 65.5 15 65.5 22V31Z" fill="#C9F98D"/></g>
+</g>
+<g transform="translate(258 77) scale(1)" >
+<path fill="#153C39" d="M51.15269 0L340.84731 0C350.89859 0 362.46403 0 372.18724 4.95422C378.58475 8.21391 383.78609 13.41525 387.04578 19.81276C392 29.53597 392 41.10141 392 51.15269L392 64.84731C392 74.89859 392 86.46403 387.04578 96.18724C383.78609 102.58475 378.58475 107.78609 372.18724 111.04578C362.46403 116 350.89859 116 340.84731 116L51.15269 116C41.10141 116 29.53597 116 19.81276 111.04578C13.41525 107.78609 8.21391 102.58475 4.95422 96.18724C0 86.46403 0 74.89859 0 64.84731L0 51.15269C0 41.10141 0 29.53597 4.95422 19.81276C8.21391 13.41525 13.41525 8.21391 19.81276 4.95422C29.53597 0 41.10141 0 51.15269 0Z"/>
+<path d="M46 58H78M62 42V74" stroke="#C9F98D" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+<text x="105" y="70" text-anchor="start" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="38" font-weight="520" fill="#FEFFF5" letter-spacing="-0.7">New sketch</text>
+</g>
+<text x="375" y="282" text-anchor="middle" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="36" font-weight="550" fill="#153C39" letter-spacing="-0.7">Continuous · 60%</text>
+</g>
+<path d="M750 70V289" stroke="#B8CBC3" stroke-width="2" fill="none" />
+</svg>
