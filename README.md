@@ -1,20 +1,20 @@
 # Canto Contínuo para Affinity
 
-Português (Brasil) · [English](README.en.md) · [Beta 0.2.1](https://github.com/edgar8luz/canto-continuo-affinity/releases/tag/v0.2.1)
+Português (Brasil) · [English](README.en.md) · [Beta 0.2.2](https://github.com/edgar8luz/canto-continuo-affinity/releases/tag/v0.2.2)
 
-Acompanhe com os olhos a borda de cima dos dois ícones verdes, do centro para a direita. Em qual deles é mais fácil perceber onde a reta vira curva?
+Acompanhe com os olhos a borda de cima dos dois ícones azuis, do centro para a direita. Em qual deles é mais fácil perceber onde a reta vira curva?
 
-![Uma pena desenhada sobre a malha de construção e dois ícones verdes com a mesma pena. O do centro tem cantos circulares. O da direita tem 60% de suavização.](Comparacao.svg)
+![Uma pena desenhada sobre a malha de construção e dois ícones azuis com a mesma pena. O do centro tem cantos circulares. O da direita tem 60% de suavização.](Comparacao.svg)
 
 A pena, a cor e o raio são os mesmos. Só muda a maneira como a reta entra na curva.
 
 O **Canto Contínuo** é um script de ajuste óptico para o Affinity. Você controla o raio e a suavização na forma inteira ou só nos nós que escolher.
 
-[Baixar a versão 0.2.1 com a demonstração](https://github.com/edgar8luz/canto-continuo-affinity/releases/download/v0.2.1/Canto-Continuo-0.2.1.zip) · [Instalar no Affinity](#instalar-no-affinity)
+[Baixar a versão 0.2.2 com a demonstração](https://github.com/edgar8luz/canto-continuo-affinity/releases/download/v0.2.2/Canto-Continuo-0.2.2.zip) · [Instalar no Affinity](#instalar-no-affinity)
 
 ## Onde a curva começa
 
-Veja o ponto azul se deslocar na borda do ícone. A suavização varia de **0% a 60%**. O ícone continua com **100 × 100 px** e o raio permanece em **26 px**. A medida em verde indica a distância do início da curva até a quina do quadrado original.
+Veja o ponto azul se deslocar na borda do ícone. A suavização varia de **0% a 60%**. O ícone continua com **100 × 100 px** e o raio permanece em **26 px**. A medida em azul-claro indica a distância do início da curva até a quina do quadrado original.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="Detalhe.svg">
@@ -24,11 +24,11 @@ Veja o ponto azul se deslocar na borda do ícone. A suavização varia de **0% a
 <details>
 <summary>Comparar os dois cantos sem movimento</summary>
 
-![Ampliação dos dois cantos. A curva começa a 26 px da quina no circular e a 39,1 px no contínuo. As pequenas hastes verdes têm altura quase constante no primeiro e crescem aos poucos no segundo.](Detalhe.svg)
+![Ampliação dos dois cantos. A curva começa a 26 px da quina no circular e a 39,1 px no contínuo. As pequenas hastes azul-claras têm altura quase constante no primeiro e crescem aos poucos no segundo.](Detalhe.svg)
 
 </details>
 
-As hastes verdes representam a curvatura. Quanto maior a haste, mais rápido o traço muda de direção.
+As hastes azul-claras representam a curvatura. Quanto maior a haste, mais rápido o traço muda de direção.
 
 No **canto circular**, a reta encontra o arco a **26 px** da quina. Nesse ponto, a direção do traço se mantém, mas a curvatura muda de uma vez.
 
@@ -38,7 +38,7 @@ No **canto contínuo**, com 60% de suavização, a curva começa mais cedo, a **
 
 No iPhone, compare o canto de um ícone com o de uma notificação e o da própria tela. A semelhança entre essas curvas é intencional. A [Apple explica](https://developer.apple.com/design/human-interface-guidelines/app-icons/) que, no iOS, no iPadOS e no macOS, o sistema aplica uma máscara ao ícone quadrado para harmonizar seu contorno com a interface e a borda do aparelho.
 
-O [SwiftUI distingue cantos circulares e contínuos](https://developer.apple.com/documentation/swiftui/roundedcornerstyle). Essa é a referência para o estudo. A malha e as curvas do Canto Contínuo têm construção própria. Os **60%** são uma escolha deste exemplo. Para entregar um ícone nessas plataformas, mantenha a base quadrada e deixe o recorte para o sistema.
+O [SwiftUI distingue cantos circulares e contínuos](https://developer.apple.com/documentation/swiftui/roundedcornerstyle). Essa é a referência para o estudo. A malha e as curvas do Canto Contínuo têm construção própria. As [referências de design](https://developer.apple.com/design/) e as [diretrizes de cor](https://developer.apple.com/design/human-interface-guidelines/color/) orientam a hierarquia, o contraste e a consistência da apresentação, não a reprodução de uma máscara da Apple. Os **60%** são uma escolha deste exemplo. Para entregar um ícone nessas plataformas, mantenha a base quadrada e deixe o recorte para o sistema.
 
 ## De volta ao tamanho de uso
 
@@ -52,14 +52,14 @@ Num botão, o arco circular pode repetir a geometria do símbolo ao lado. Numa m
 
 ## Experimente sem instalar
 
-1. [Baixe o ZIP](https://github.com/edgar8luz/canto-continuo-affinity/releases/download/v0.2.1/Canto-Continuo-0.2.1.zip), descompacte e abra `Comece-aqui.html` no navegador. A demonstração funciona offline.
+1. [Baixe o ZIP](https://github.com/edgar8luz/canto-continuo-affinity/releases/download/v0.2.2/Canto-Continuo-0.2.2.zip), descompacte e abra `Comece-aqui.html` no navegador. A demonstração funciona offline.
 2. No **Ícone**, deixe o raio em **26 px** e clique em **Animar**. Pause a qualquer momento ou arraste o controle de suavização. **Ver original** mostra a base quadrada.
 3. Abra **Letra E** e escolha **Por nó**. Clique nos pontos para incluir ou retirar cantos do ajuste. **Restaurar** recupera os valores iniciais do exemplo.
 4. **Salvar SVG** exporta o desenho visível, sem os pontos de edição. Você pode abrir o arquivo no Affinity.
 
 ## Instalar no Affinity
 
-**Beta 0.2.1** · A geometria é a mesma da 0.2.0, cuja prévia foi conferida no Affinity 3.3.4 para macOS com a letra E inteira e com dois nós selecionados. Quem já instalou o script da 0.2.0 pode usar os novos guias sem reinstalar.
+**Beta 0.2.2** · A geometria é a mesma da 0.2.0, cuja prévia foi conferida no Affinity 3.3.4 para macOS com a letra E inteira e com dois nós selecionados. A edição em português permanece disponível; a edição em inglês está em [Canto-Continuo-EN.js](Canto-Continuo-EN.js); a edição em inglês foi conferida pelo autor no Affinity antes desta publicação.
 
 1. No Mac, abra **Affinity → Configurações → Scripts** e habilite os scripts. Este projeto dispensa permissões de rede, arquivos, IA e geração dinâmica de código.
 2. Em `Comece-aqui.html`, clique em **Copiar código**. Se preferir, copie o conteúdo completo de [Canto-Continuo.js](Canto-Continuo.js).
@@ -68,7 +68,7 @@ Num botão, o arco circular pode repetir a geometria do símbolo ao lado. Numa m
 
 O arquivo `.js` contém o código-fonte para o editor. A opção de importar da biblioteca usa o formato `.afscript`.
 
-Para repetir o estudo do ícone no Affinity, escolha **Ícone → Ver original → Salvar SVG** na demonstração. Abra o SVG, selecione só o fundo verde e execute o script. Com a base em **100 × 100 px**, use **26 px** e compare **0%** e **60%**.
+Para repetir o estudo do ícone no Affinity, escolha **Ícone → Ver original → Salvar SVG** na demonstração. Abra o SVG, selecione só o fundo azul e execute o script. Com a base em **100 × 100 px**, use **26 px** e compare **0%** e **60%**.
 
 ### Um exercício de ajuste óptico
 
@@ -97,7 +97,7 @@ Antes de trabalhar em um projeto, confira a posição da cópia, o preenchimento
 <details>
 <summary>Testes e contribuições</summary>
 
-No [código-fonte da versão 0.2.1](https://github.com/edgar8luz/canto-continuo-affinity/archive/refs/tags/v0.2.1.zip), com Node.js 22 ou superior, execute `node --test cantos.test.js` na pasta do projeto. Os testes usam apenas módulos do Node. Verificam a geometria, a seleção de nós, as ilustrações, a animação e a correspondência entre os dois guias e o script. As ações da janela e a exportação dos exemplos são simuladas.
+No [código-fonte da versão 0.2.2](https://github.com/edgar8luz/canto-continuo-affinity/archive/refs/tags/v0.2.2.zip), com Node.js 22 ou superior, execute `node --test cantos.test.js` na pasta do projeto. Os testes usam apenas módulos do Node. Verificam a geometria, a seleção de nós, as ilustrações, a animação e a correspondência entre os dois guias e o script. As ações da janela e a exportação dos exemplos são simuladas.
 
 Para relatar um problema, abra uma [issue](https://github.com/edgar8luz/canto-continuo-affinity/issues) com as versões do Affinity e do macOS, a forma, os valores usados e o que aconteceu. Se puder, reproduza com `Treino.svg` ou com um desenho simples, sem material de clientes.
 

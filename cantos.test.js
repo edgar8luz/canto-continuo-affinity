@@ -129,7 +129,7 @@ for (const [idioma, pagina, outra, guiaNome, capa, zoom, gif] of edicoes) {
     test(idioma + ' · o guia copia o script completo e usa a mesma geometria', () => {
         const encoded = guia.match(/<textarea id="code"[^>]*>([\s\S]*?)<\/textarea>/)[1];
         const decode = encoded.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
-        assert.equal(decode, script);
+        assert.equal(decode, idioma === "en" ? read("Canto-Continuo-EN.js") : script);
         const demo = guia.split('<script>')[1].split('</script>')[0];
         assert.equal(trecho(demo, 'function motorDeCantos()', 'function desenhosDeTreino('), motor);
         new vm.Script(demo);
@@ -147,7 +147,7 @@ for (const [idioma, pagina, outra, guiaNome, capa, zoom, gif] of edicoes) {
             const curvas = resultado.paths[0].cubics;
             const d = 'M' + ponto(curvas[0][0]) + curvas.map(c => m.straight(c)
                 ? 'L' + ponto(c[3]) : 'C' + c.slice(1).map(ponto).join(' ')).join('') + 'Z';
-            assert.ok(desenho.includes('d="' + d + '" fill="#153C39"'));
+            assert.ok(desenho.includes('d="' + d + '" fill="#0060F4"'));
             const distancia = 100 - curvas[0][3][0];
             const medida = distancia.toLocaleString(idioma, { maximumFractionDigits: 1 });
             assert.ok(detalhe.includes('>' + medida + ' px</text>'));
@@ -287,12 +287,13 @@ for (const [idioma, pagina, outra, guiaNome, capa, zoom, gif] of edicoes) {
 }
 
 // Simula somente o ciclo da janela. Não substitui a validação no Affinity.
-function testarJanela({ confirmar = true, falha = false, raio = 14 } = {}) {
+function testarJanela({ confirmar = true, falha = false, raio = 14, ingles = false } = {}) {
     const chamadas = [];
     const valores = [raio, 60];
+    const labels = [];
     const grupo = {
-        addUnitValueEditor: () => ({ value: valores.shift(), setPrecision() {} }),
-        addStaticText: () => ({})
+        addUnitValueEditor: label => (labels.push(label), { value: valores.shift(), setPrecision() {} }),
+        addStaticText: (_, label) => (labels.push(label), {})
     };
     const janela = {
         addColumn: () => ({ addGroup: () => grupo }),
@@ -309,17 +310,17 @@ function testarJanela({ confirmar = true, falha = false, raio = 14 } = {}) {
     const alvo = { straight: 4, paths: [m.prepare(retangulo.raw, true, null)] };
     const data = { targets: [alvo], skipped: 0, extent: 280, shortEdge: 170 };
     const mostrar = vm.runInNewContext(
-        trecho(script, 'function compute(', 'function main(') + '\nshow',
+        trecho(ingles ? read("Canto-Continuo-EN.js") : script, 'function compute(', 'function main(') + '\nshow',
         {
             engine: m, Dialog: { create: () => janela }, DialogResult: { Ok: 'OK' },
             UnitType: { Pixel: 'px', Number: 'num' }, enumValue: e => e,
             compound: (doc, ops, previa) => ({ previa }), amount: n => String(n),
-            pt: String, version: 'teste', console: { log() {} }
+            pt: String, version: 'teste', localizedError: e => String(e.message || e), console: { log() {} }
         }
     );
     let erro;
     try { mostrar(documento, data); } catch (e) { erro = e; }
-    return { chamadas, erro };
+    return { chamadas, erro, labels };
 }
 
 test('cancelar descarta a prévia sem aplicar comandos definitivos', () => {
@@ -342,4 +343,31 @@ test('uma falha de prévia ou um raio zerado impedem a aplicação', () => {
     const zerado = testarJanela({ raio: 0 });
     assert.ifError(zerado.erro);
     assert.deepEqual(zerado.chamadas, ['limpar', 'limpar']);
+});
+
+test('EN e PT possuem motor idêntico e código válido', () => {
+    const en = read('Canto-Continuo-EN.js');
+    assert.equal(trecho(en, 'function motorDeCantos()', 'const engine=motorDeCantos()'), motor);
+    new vm.Script(en);
+    assert.ok(en.includes(read('LICENSE')));
+    assert.ok(script.includes(read('LICENSE')));
+});
+test('a edição EN usa os mesmos comandos e oferece rótulos em inglês', () => {
+    const en = testarJanela({ ingles: true });
+    assert.ifError(en.erro);
+    assert.deepEqual(en.chamadas, testarJanela().chamadas);
+    assert.deepEqual(en.labels, ['Radius', 'Smoothing (%)', 'Preview', 'The original will be hidden in the Layers panel.']);
+    assert.deepEqual(testarJanela({ingles: true, confirmar: false}).chamadas, testarJanela({confirmar: false}).chamadas);
+    const bad = testarJanela({ingles: true, falha: true});
+    assert.match(bad.erro.message, /preview/i);
+    assert.ok(!bad.chamadas.includes('aplicar'));
+    assert.deepEqual(testarJanela({ingles: true, raio: 0}).chamadas, testarJanela({raio: 0}).chamadas);
+});
+
+test('os erros internos conhecidos do motor são apresentados em inglês', () => {
+    const fn = vm.runInNewContext(trecho(read('Canto-Continuo-EN.js'), 'const localizedError=', 'const enumValue=') + '\nlocalizedError');
+    assert.equal(fn(Error('Há um traçado vazio.')), 'An empty path was found.');
+    assert.equal(fn(Error('O traçado tem um trecho desconectado.')), 'The path contains a disconnected segment.');
+    assert.equal(fn(Error('Confira o raio e a suavização.')), 'Check the radius and smoothing.');
+    assert.equal(fn(Error('Há coordenadas inválidas no traçado.')), 'The path contains invalid coordinates.');
 });

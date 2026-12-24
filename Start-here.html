@@ -6,60 +6,60 @@
 <title>Canto Contínuo · Try it and install in Affinity</title>
 <style>
 *{box-sizing:border-box}
-html{background:#f3f4ef;color:#153832;font:16px/1.48 -apple-system,BlinkMacSystemFont,Inter,"Helvetica Neue",Arial,sans-serif}
+html{background:#F4F7FC;color:#102A50;font:16px/1.48 -apple-system,BlinkMacSystemFont,Inter,"Helvetica Neue",Arial,sans-serif}
 body{margin:0} main{max-width:1120px;margin:auto;padding:24px 34px 42px}
 header,.row,.row label{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header{border-bottom:1px solid #c9d4cc;padding-bottom:18px}
+header{border-bottom:1px solid #CBD8E8;padding-bottom:18px}
 header div{display:flex;align-items:center;gap:14px}
 h1,h2,p,figure{margin:0}h1{font-size:26px;letter-spacing:-1px;line-height:1.25}h2{font-size:24px;letter-spacing:-.8px;font-weight:630}
-.meta{font-size:14px;color:#4c655e}
+.meta{font-size:14px;color:#405A7A}
 .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:5%;align-items:start;margin:28px 0}
-.lab{background:white;border-radius:20px;overflow:hidden;border:1px solid #d7e1d9}
-.buttons{display:flex;gap:2px;padding:3px;border-radius:10px;background:#eef1ed;margin:14px}
+.lab{background:white;border-radius:20px;overflow:hidden;border:1px solid #D6E2F2}
+.buttons{display:flex;gap:2px;padding:3px;border-radius:10px;background:#EAF0F8;margin:14px}
 button,textarea,input{font:inherit;color:inherit}
 button{cursor:pointer;font-weight:500}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #2472cc;outline-offset:3px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #0060F4;outline-offset:3px}
 .buttons button{padding:7px 6px;background:transparent;border:0;border-radius:8px;font-size:14px;flex:1}
-.buttons button[aria-pressed=true]{background:white;box-shadow:0 2px 4px #163a321c}
-.plot{height:284px;position:relative;background-image:radial-gradient(#163a321b .7px,transparent .9px);background-size:15px 15px;background-position:center}
+.buttons button[aria-pressed=true]{background:white;box-shadow:0 2px 4px #163B761C}
+.plot{height:284px;position:relative;background-image:radial-gradient(#163B761B .7px,transparent .9px);background-size:15px 15px;background-position:center}
 .plot>svg,.nodes{position:absolute;inset:0;width:100%;height:100%}
 .node{background:none;border:0;padding:0;margin:0;width:40px;height:40px;position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center}
-.node::before{content:"";display:block;background:#fff;border:1.5px solid #2472cc;border-radius:2px;width:8px;height:8px;box-shadow:0 0 0 1.2px white}
-.node[aria-pressed=true]::before{background:#2472cc;border-radius:50%;width:10px;height:10px}
-.node:hover::before{box-shadow:0 0 0 4px #2472cc38}
-#hint{text-align:center;margin:8px 12px 12px;font-size:13px;color:#3d625b}
-.controls{padding:4px 20px 18px;border-top:1px solid #e3e9e4}
+.node::before{content:"";display:block;background:#fff;border:1.5px solid #0060F4;border-radius:2px;width:8px;height:8px;box-shadow:0 0 0 1.2px white}
+.node[aria-pressed=true]::before{background:#0060F4;border-radius:50%;width:10px;height:10px}
+.node:hover::before{box-shadow:0 0 0 4px #0060F438}
+#hint{text-align:center;margin:8px 12px 12px;font-size:13px;color:#415E83}
+.controls{padding:4px 20px 18px;border-top:1px solid #E1E8F2}
 .controls .buttons{margin:12px 0}.controls label{display:block;margin-top:10px;font-size:14px;font-weight:550}
 .controls label span{display:flex;align-items:center;justify-content:space-between}
 output{font-variant-numeric:tabular-nums;font-weight:450}
-input[type=range]{display:block;width:100%;margin:7px 0;accent-color:#1a6150}
-figcaption{font-size:14px;color:#47635b;margin:12px 4px}
+input[type=range]{display:block;width:100%;margin:7px 0;accent-color:#0060F4}
+figcaption{font-size:14px;color:#435F83;margin:12px 4px}
 .right{padding:4px 0}
-.right>p{margin:4px 0 22px;color:#49655d;font-size:15px}
+.right>p{margin:4px 0 22px;color:#405A7A;font-size:15px}
 ol{list-style:none;counter-reset:step;padding:0;margin:0}
 li{position:relative;counter-increment:step;padding:0 0 0 42px;margin:0 0 22px}
-li::before{position:absolute;left:0;top:0;content:counter(step);width:28px;height:28px;display:grid;place-items:center;background:#e0e9e1;color:#194c40;border-radius:99px;font-weight:600;font-size:14px}
+li::before{position:absolute;left:0;top:0;content:counter(step);width:28px;height:28px;display:grid;place-items:center;background:#E0EBFC;color:#103D80;border-radius:99px;font-weight:600;font-size:14px}
 strong{font-weight:630}
-li p{margin-top:4px;color:#3f5d55;font-size:15px}
-#copy{margin:12px 0 2px;padding:10px 18px;border:0;color:white;background:#154d41;border-radius:10px}
-#copy:hover{background:#206453}
-#msg{font-size:14px;color:#235b50}
+li p{margin-top:4px;color:#415A7B;font-size:15px}
+#copy{margin:12px 0 2px;padding:10px 18px;border:0;color:white;background:#0754CF;border-radius:10px}
+#copy:hover{background:#0346AD}
+#msg{font-size:14px;color:#194D99}
 #msg:empty{display:none}
-details{border-top:1px solid #c9d4cc;padding:14px 0}
+details{border-top:1px solid #CBD8E8;padding:14px 0}
 summary{font-weight:550;cursor:pointer}
-details p{margin:10px 0;color:#39574e;max-width:80ch}
-textarea{display:block;width:100%;height:170px;resize:vertical;border:1px solid #c4d1c8;background:white;font:13px/1.45 ui-monospace,monospace;padding:10px;margin-top:12px}
-kbd{display:inline-block;border:1px solid #c6d2cb;border-radius:4px;font:inherit;font-size:14px;padding:0 4px;background:white}
-footer{font-size:13px;color:#516a62;margin:12px 0}
+details p{margin:10px 0;color:#364F71;max-width:80ch}
+textarea{display:block;width:100%;height:170px;resize:vertical;border:1px solid #C3D3EA;background:white;font:13px/1.45 ui-monospace,monospace;padding:10px;margin-top:12px}
+kbd{display:inline-block;border:1px solid #C5D3E6;border-radius:4px;font:inherit;font-size:14px;padding:0 4px;background:white}
+footer{font-size:13px;color:#4E6585;margin:12px 0}
 @media(max-width:790px){main{padding:18px 12px 28px}.grid{grid-template-columns:1fr;gap:22px}.right{padding:0 6px}.buttons button{font-size:13px}.right>p{margin-bottom:14px}.plot{height:265px}header{gap:5px}h1{font-size:24px}.meta{margin-left:2px}}
 button{touch-action:manipulation}
 .grid>*{min-width:0}
 .actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:14px 0 0}
-.actions button{font-size:14px;line-height:1.2;min-height:36px;padding:8px 12px;border:1px solid #c9d4cc;border-radius:9px;background:#fff;color:#154d41}
-.actions button:hover{background:#eef5ef}
-.actions button[aria-pressed=true]{background:#e2f1ff;border-color:#286caa;color:#174c7a}
-#save{margin-left:auto;color:#fff;background:#154d41;border-color:#154d41}
-#save:hover{background:#206453}
+.actions button{font-size:14px;line-height:1.2;min-height:36px;padding:8px 12px;border:1px solid #CBD8E8;border-radius:9px;background:#fff;color:#0754CF}
+.actions button:hover{background:#EAF2FD}
+.actions button[aria-pressed=true]{background:#E2EEFF;border-color:#1C65CD;color:#174C99}
+#save{margin-left:auto;color:#fff;background:#0754CF;border-color:#0754CF}
+#save:hover{background:#0346AD}
 .nodes[hidden]{display:none}
 .actions button:focus-visible,.node:focus-visible{outline-offset:1px}
 .node:focus-visible{border-radius:8px}
@@ -70,24 +70,24 @@ button{touch-action:manipulation}
 }
 @media(max-width:370px){.actions{display:grid;grid-template-columns:1fr 1fr}#save{margin-left:0;grid-column:1 / -1}}
 .quick{display:flex;align-items:center;gap:6px;margin:12px 0 0;flex-wrap:wrap}
-.quick button{padding:6px 12px;line-height:1.25;border:1px solid #c9d4cc;border-radius:9px;font-size:14px;background:white;color:#18483f}
-.quick button:hover{background:#f0f5ef}
-.quick button[aria-pressed=true]{background:#153c39;color:#fefff5;border-color:#153c39}
-.quick button[aria-pressed=true]{box-shadow:inset 0 -3px #8abb70}
+.quick button{padding:6px 12px;line-height:1.25;border:1px solid #CBD8E8;border-radius:9px;font-size:14px;background:white;color:#173F79}
+.quick button:hover{background:#EEF4FF}
+.quick button[aria-pressed=true]{background:#0060F4;color:#FFFFFF;border-color:#0060F4}
+.quick button[aria-pressed=true]{box-shadow:inset 0 -3px #80B1FF}
 .intro{margin:18px 0 0;font-size:17px;max-width:70ch;letter-spacing:-.2px}
 .grid{margin-top:20px}
 @media(max-width:450px){.lab>.buttons{margin:10px;display:grid;grid-template-columns:1fr 1fr}.intro{font-size:16px}.quick button{font-size:13px;padding:7px 9px}}
-header a{color:#144f43;font-size:14px;text-underline-offset:3px}
+header a{color:#0E4CAE;font-size:14px;text-underline-offset:3px}
 .quick button{flex:1 0 auto;padding-inline:9px;font-size:13px}
 .quick button[aria-pressed=true]:before{content:none}
-#play{min-width:85px;display:inline-flex;gap:7px;align-items:center;justify-content:center;color:#153c39;background:#dbf6b9;border-color:#accd8c;box-shadow:none}
+#play{min-width:85px;display:inline-flex;gap:7px;align-items:center;justify-content:center;color:#0060F4;background:#D9E8FF;border-color:#AAC8F4;box-shadow:none}
 #play:before{content:"";display:inline-block;width:0;height:0;border:5px solid transparent;border-right:none;border-left:8px solid currentColor}
 #play[aria-pressed=true]:before{box-sizing:border-box;width:8px;height:10px;border:0;border-left:3px solid currentColor;border-right:3px solid currentColor}
-#play:hover{background:#c9f98d}
+#play:hover{background:#D4E4FC}
 @media (max-width:440px),(min-width:791px) and (max-width:900px){.quick{display:grid;grid-template-columns:1fr 1fr}.quick button{padding:8px 3px}#play{grid-column:1/-1}}
 </style>
 <main>
-<header><div><svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true"><path id="logo" fill="#153c39"/><g transform="rotate(45 50 50)"><path d="M34.5 36H65.5L73 58.5C63 65 56.5 74.5 51.5 88V61.81A6 6 0 1 0 48.5 61.81V88C43.5 74.5 37 65 27 58.5Z" fill="#FEFFF5"/><path d="M34.5 31V22C34.5 15 37 12.5 44 12.5H56C63 12.5 65.5 15 65.5 22V31Z" fill="#C9F98D"/></g></svg><h1>Canto Contínuo</h1></div><span class="meta">Affinity 3.3.4 &nbsp; / &nbsp; Mac &nbsp; · &nbsp; Beta 0.2.1 &nbsp; · &nbsp; <a href="Comece-aqui.html" lang="pt-BR">Português</a></span></header>
+<header><div><svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true"><path id="logo" fill="#0060F4"/><g transform="rotate(45 50 50)"><path d="M34.5 36H65.5L73 58.5C63 65 56.5 74.5 51.5 88V61.81A6 6 0 1 0 48.5 61.81V88C43.5 74.5 37 65 27 58.5Z" fill="#FFFFFF"/><path d="M34.5 31V22C34.5 15 37 12.5 44 12.5H56C63 12.5 65.5 15 65.5 22V31Z" fill="#D4E4FC"/></g></svg><h1>Canto Contínuo</h1></div><span class="meta">Affinity 3.3.4 &nbsp; / &nbsp; Mac &nbsp; · &nbsp; Beta 0.2.2 &nbsp; · &nbsp; <a href="Comece-aqui.html" lang="pt-BR">Português</a></span></header>
 <p class="intro">Where does the curve begin? Click <strong>Animate</strong> and watch the top right corner. Smoothing moves from <strong>0%</strong> to <strong>60%</strong> while the radius setting stays the same.</p>
 <div class="grid">
 <figure>
@@ -99,7 +99,7 @@ header a{color:#144f43;font-size:14px;text-underline-offset:3px}
 <button data-fig="3" aria-pressed="false">Leaf</button>
 </div>
 <div class="plot" id="plot">
-<svg xmlns="http://www.w3.org/2000/svg" id="art" role="img" aria-label="Smoothing preview"><path id="mark" fill="#153c39"/><g id="pena"><g transform="rotate(45 50 50)"><path d="M34.5 36H65.5L73 58.5C63 65 56.5 74.5 51.5 88V61.81A6 6 0 1 0 48.5 61.81V88C43.5 74.5 37 65 27 58.5Z" fill="#FEFFF5"/><path d="M34.5 31V22C34.5 15 37 12.5 44 12.5H56C63 12.5 65.5 15 65.5 22V31Z" fill="#C9F98D"/></g></g><path id="original" fill="none" stroke="#2472cc" stroke-opacity=".65" stroke-dasharray="3 3" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" id="art" role="img" aria-label="Smoothing preview"><path id="mark" fill="#0060F4"/><g id="pena"><g transform="rotate(45 50 50)"><path d="M34.5 36H65.5L73 58.5C63 65 56.5 74.5 51.5 88V61.81A6 6 0 1 0 48.5 61.81V88C43.5 74.5 37 65 27 58.5Z" fill="#FFFFFF"/><path d="M34.5 31V22C34.5 15 37 12.5 44 12.5H56C63 12.5 65.5 15 65.5 22V31Z" fill="#D4E4FC"/></g></g><path id="original" fill="none" stroke="#0060F4" stroke-opacity=".65" stroke-dasharray="3 3" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
 <div class="nodes" id="points" role="group" aria-label="Available corners"></div>
 </div>
 <p id="hint" role="status"></p>
@@ -121,33 +121,68 @@ header a{color:#144f43;font-size:14px;text-underline-offset:3px}
 </figure>
 <section class="right">
 <h2>Install in Affinity</h2>
-<p>Save the script once to use it on your own artwork. Already running 0.2.0? You can use this guide without reinstalling.</p>
+<p>Save the script once to use it on your own artwork. Copy this edition for an English dialog. The Portuguese edition is available in Comece-aqui.html.</p>
 <ol>
 <li><strong>Enable scripting</strong><p>On a Mac, open Affinity › Settings › Scripting. Turn on scripting. You can leave network, file system, AI and dynamic code generation permissions off.</p></li>
 <li><strong>Copy the code</strong><p>Only the script is copied. You can review it at the bottom of this page.</p>
 <button id="copy">Copy code</button><p id="msg" role="status"></p></li>
 <li><strong>Save to the library</strong><p>Open Window › Scripting › Script Editor. Create a new script, paste with <kbd>⌘ V</kbd> and choose Save As. Name it <strong>Canto Contínuo</strong>. Leave “Run as module” off.</p></li>
-<li><strong>Try it on the letter E</strong><p>Open <strong>Treino.svg</strong> in Affinity and select the E with the Move Tool. Run Canto Contínuo from Window › Scripting › Scripts Library. The dialog is in Portuguese. Set <strong>Raio</strong> (radius) to <strong>14</strong> and <strong>Suavização</strong> (smoothing) to <strong>60%</strong>. Check the units in the radius field. If Affinity asks you to trust the script, review it before confirming.</p></li>
+<li><strong>Try it on the letter E</strong><p>Open <strong>Treino.svg</strong> in Affinity and select the E with the Move Tool. Run Canto Contínuo from Window › Scripting › Scripts Library. Set <strong>Radius</strong> to <strong>14</strong> and <strong>Smoothing (%)</strong> to <strong>60%</strong>. Check the units in the radius field. If Affinity asks you to trust the script, review it before confirming.</p></li>
 </ol>
 </section></div>
 <details open><summary>Adjust individual corners</summary>
-<p>In the practice file, cancel the first preview or undo with <kbd>⌘ Z</kbd>. Use the Node Tool to select the two inside corners between the top and middle arms of the E. Run Canto Contínuo. Look for “Só nos nós selecionados” (selected nodes only). If you see “All os cantos compatíveis” (all compatible corners), cancel and check your selection.</p>
+<p>In the practice file, cancel the first preview or undo with <kbd>⌘ Z</kbd>. Use the Node Tool to select the two inside corners between the top and middle arms of the E. Run Canto Contínuo. Look for “Selected nodes only”. If you see “All compatible corners”, cancel and check your selection.</p>
 <p>Start with an unrounded rectangle to change all four corners at once. To pick nodes on a geometric shape, duplicate the shape, convert the copy to curves and use the Node Tool.</p></details>
-<details><summary>Work with curved segments</summary><p>Select the leaf in the practice file. Enable “Incluir encontros com curvas” (include joins with curves). This option appears for sharp joins between a line and a curve or between two curves. Smooth joins need no adjustment. The leaf demo on this page already includes curved joins.</p>
+<details><summary>Work with curved segments</summary><p>Select the leaf in the practice file. Enable “Include curved joins”. This option appears for sharp joins between a line and a curve or between two curves. Smooth joins need no adjustment. The leaf demo on this page already includes curved joins.</p>
 <p>Radius sets the scale of a corner. Smoothing controls how the path enters and leaves the curve. Start at 60% and adjust the radius first. When there is little room, the tool tries to reduce the radius and displays the value in pixels. On curved segments, the radius is a local reference.</p></details>
 <details><summary>Return to the original</summary><p>Cancel to discard the preview. On confirmation, the script tries to create a new editable vector and hide the original in Layers. Press <kbd>⌘ Z</kbd> to undo. To change a corner later, hide the copy and select the original again. The controls do not stay linked to the resulting curves.</p></details>
 <details><summary>Compatibility and beta limitations</summary>
-<p>The 0.2.0 preview was checked in Affinity 3.3.4 for macOS on the whole E and two selected nodes. Version 0.2.1 uses the same corner geometry. Check the position and fill of the new shape and try Undo on your Mac before using the script in a project.</p>
+<p>The 0.2.0 preview was checked in Affinity 3.3.4 for macOS on the whole E and two selected nodes. Version 0.2.2 uses the same corner geometry; the author checked the English dialog in Affinity. Check the position and fill of the new shape and try Undo on your Mac before using the script in a project.</p>
 <p>Use simple vectors without masks, effects or multiple fills. Convert a copy of any text to curves. Select individual shapes within groups. The script tries to skip incompatible shapes and smooth nodes. The icon uses an original construction grid. We chose 60% smoothing for this comparison.</p>
 <p>Short segments, tight curves, overlapping nodes and narrow counters in letters may need a smaller radius. Overlap detection is approximate. Review the preview carefully, especially with gradients, special strokes and artboards. Check the Script Editor log if an error occurs.</p></details>
-<details id="source"><summary>Review or copy the code manually</summary><p>Click the code, then use <kbd>⌘ A</kbd> and <kbd>⌘ C</kbd>. The same code is available in <strong>Canto-Continuo.js</strong>.</p>
-<textarea id="code" readonly spellcheck="false" aria-label="Canto Contínuo source code">/*
- * Canto Contínuo 0.2.1 beta · Affinity 3.3.4 · edgar8luz
+<details id="source"><summary>Review or copy the code manually</summary><p>Click the code, then use <kbd>⌘ A</kbd> and <kbd>⌘ C</kbd>. The same code is available in <strong>Canto-Continuo-EN.js</strong>.</p>
+<textarea id="code" readonly spellcheck="false" aria-label="Canto Contínuo source code">// @id canto-continuo
+// @title Canto Contínuo - Corner Smoothing
+// @description Adjust radius and corner smoothing independently on vector shapes or selected nodes, with live preview.
+// @author edgar8luz
+// @version 0.2.2
+// @updated 2026-12-24
+// @affinity 3.3.4
+// @changelog Added an English dialog and retained the Portuguese edition. Geometry unchanged.
+// @changelog Updated the artwork and guides with a blue palette.
+// @homepage https://github.com/edgar8luz/canto-continuo-affinity
+// @github https://github.com/edgar8luz/canto-continuo-affinity
+// @tags vector, corners, design, utility
+/*
+ * Canto Contínuo 0.2.2 beta · Affinity 3.3.4 · edgar8luz
  * SPDX-License-Identifier: MIT
- * Salve no Editor de scripts em CommonJS, com “Executar como módulo” desativado.
- * Não exige permissões de rede, arquivos, IA ou geração dinâmica de código.
- * A geometria vem das curvas do documento. O resultado é uma cópia vetorial.
+ * Save in the Script Editor as CommonJS, with Run as module disabled.
+ * No network, filesystem, AI or dynamic code generation permissions needed.
+ * Geometry comes from the document paths. The result is a vector copy.
  */
+/*
+MIT License
+
+Copyright (c) 2026 edgar8luz
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
 'use strict';
 (function(){
 const {Document}=require('/document.js');
@@ -473,13 +508,22 @@ function motorDeCantos(){
 }
 
 const engine=motorDeCantos();
-const version='0.2.1';
+const version='0.2.2';
+const localizedError=e=&gt;{
+    const msg=String(e.message||e);
+    return ({
+        'Há coordenadas inválidas no traçado.':'The path contains invalid coordinates.',
+        'Há um traçado vazio.':'An empty path was found.',
+        'O traçado tem um trecho desconectado.':'The path contains a disconnected segment.',
+        'Confira o raio e a suavização.':'Check the radius and smoothing.'
+    })[msg]||msg;
+};
 const enumValue=e=&gt;e!=null&amp;&amp;e.value!==undefined?e.value:e;
 const xy=p=&gt;[Number(p.x),Number(p.y)];
-const pt=v=&gt;Number(v.toFixed(2)).toString().replace('.',',');
+const pt=v=&gt;Number(v.toFixed(2)).toString();
 const amount=(n,s,p)=&gt;n+' '+(n===1?s:p);
 function message(lines){
-    const win=Dialog.create('Canto contínuo');
+    const win=Dialog.create('Canto Contínuo');
     win.initialWidth=460;
     const g=win.addColumn().addGroup('');
     for(const line of lines)g.addStaticText('',line).isFullWidth=true;
@@ -490,8 +534,8 @@ function selectionOf(item){
     if(!sub||sub.isEmpty||sub.itemCount===0){
         if(item.subSelectionCount&gt;0){
             const edge=item.getSubSelectionOfType(SubSelectionType.CurveEdge);
-            if(edge&amp;&amp;!edge.isEmpty)throw Error('Selecione os nós das pontas em vez do segmento.');
-            throw Error('Seleção parcial sem nós identificáveis. Use Mover ou selecione os nós outra vez.');
+            if(edge&amp;&amp;!edge.isEmpty)throw Error('Select the end nodes instead of the segment.');
+            throw Error('Partial selection without identifiable nodes. Use the Move Tool or reselect the nodes.');
         }
         return [];
     }
@@ -499,10 +543,10 @@ function selectionOf(item){
     for(let k=0;k&lt;sub.itemCount;k++){
         const point=sub.getItem(k);
         if(!point||!Number.isInteger(point.nodeID)||point.nodeID&lt;0)
-            throw Error('Não identifiquei um dos nós. Selecione os pontos de novo.');
+            throw Error('Could not identify a node. Reselect the nodes.');
         out.push(point);
     }
-    if(!out.length)throw Error('Seleção de nós indisponível. Selecione os cantos de novo.');
+    if(!out.length)throw Error('Node selection unavailable. Reselect the corners.');
     return out;
 }
 function readAnchors(c,segments,ids){
@@ -513,15 +557,15 @@ function readAnchors(c,segments,ids){
     for(let i=0;i&lt;c.nodeCount;i++){
         const cn=c.getNode(i);
         if(enumValue(cn.type)!==on)continue;
-        if(anchor&gt;segments.length)throw Error('Há nós ambíguos no contorno.');
+        if(anchor&gt;segments.length)throw Error('The path has ambiguous nodes.');
         const k=c.isClosed&amp;&amp;anchor===segments.length?0:anchor;
         const expected=k===segments.length?segments[k-1][3]:segments[k][0];
-        if(cn.position&amp;&amp;engine.dist(xy(cn.position),expected)&gt;1e-4)throw Error('O Affinity informou uma posição diferente para o nó.');
+        if(cn.position&amp;&amp;engine.dist(xy(cn.position),expected)&gt;1e-4)throw Error('Affinity reported an unexpected node position.');
         map.set(i,k);anchor++;
     }
     const out=new Set();
     for(const id of ids){
-        if(!map.has(id))throw Error('Não identifiquei um ponto. Selecione o nó, sem as alças.');
+        if(!map.has(id))throw Error('Could not identify a point. Select the node, not its handles.');
         out.add(map.get(id));
     }
     return out;
@@ -534,16 +578,16 @@ function readOne(node,sel,byPoint){
     if(node.layerEffectsInterface?.hasActiveEffects||node.brushFillInterface?.descriptorCount&gt;1||node.lineStyleDescriptors?.length&gt;1)return null;
     if(node.isPolyCurveNode&amp;&amp;node.curvesInterface.polyPolyCurves?.hasCorners)return null;
     const original=node.polyCurve;
-    if(!original||!original.curveCount)throw Error('Converta uma cópia em curvas e tente novamente.');
+    if(!original||!original.curveCount)throw Error('Convert a copy to curves and try again.');
     const pc=original.clone(),toPage=node.baseToSpreadTransform,toLocal=node.spreadToBaseTransform;
-    if(!toPage||!toLocal)throw Error('A transformação da forma não está disponível.');
+    if(!toPage||!toLocal)throw Error('The shape transform is unavailable.');
     pc.transform(toPage);
     let paths=[], straight=0, advanced=0, points=0;
-    for(const it of sel)if(!Number.isInteger(it.curveID)||it.curveID&lt;0||it.curveID&gt;=pc.curveCount)throw Error('Não identifiquei o contorno do nó.');
+    for(const it of sel)if(!Number.isInteger(it.curveID)||it.curveID&lt;0||it.curveID&gt;=pc.curveCount)throw Error('Could not identify the node path.');
     for(let i=0;i&lt;pc.curveCount;i++){
         const c=pc.at(i);
         const pieces=c.beziers.toArray().map(b=&gt;[b.start,b.c1,b.c2,b.end].map(xy));
-        if(!pieces.length)throw Error('Há um contorno vazio. Revise os nós soltos.');
+        if(!pieces.length)throw Error('An empty path was found. Check for stray nodes.');
         const ids=sel.filter(t=&gt;t.curveID===i).map(t=&gt;t.nodeID);
         const keep=!byPoint?null:ids.length?readAnchors(c,pieces,ids):new Set();
         if(keep)points+=keep.size;
@@ -601,7 +645,7 @@ function buildCopy(t,result){
     const def=PolyCurveNodeDefinition.create(pc,n.brushFillDescriptor,n.penFillDescriptor,
         n.lineStyleDescriptor,n.transparencyFillDescriptor);
     def.transform=t.toPage;
-    def.userDescription=(n.userDescription||n.description||'Forma')+' · Canto contínuo';
+    def.userDescription=(n.userDescription||n.description||'Shape')+' · Canto Contínuo';
     const add=AddChildNodesCommandBuilder.create();
     add.setInsertionTarget(n);
     add.setInsertionMode(InsertionMode.Behind);
@@ -621,7 +665,7 @@ function compound(doc,operations,preview){
     // Somente depois de preparar todas as cópias, oculta os originais
     // no mesmo comando reversível. Nunca apaga um objeto.
     const originals=Selection.create(doc,operations.map(o=&gt;o.t.node));
-    if(originals.length!==operations.length)throw Error('A seleção mudou. Selecione as formas novamente.');
+    if(originals.length!==operations.length)throw Error('The selection changed. Reselect the shapes.');
     b.addCommand(DocumentCommand.createSetVisibility(originals,false));
     return b.createCommand();
 }
@@ -636,31 +680,31 @@ function compute(data,r,s,curves){
         if(result.restricted){minR=Math.min(minR,result.actual);limited++}
     }
     const status=[];
-    if(!r)status.push('Raio zero. A forma continua igual.');
-    else if(!count&amp;&amp;data.advanced&amp;&amp;!curves)status.push('Ative a opção de curvas para ver o resultado.');
-    else if(!count)status.push('Sem ajuste seguro. Reduza o raio ou escolha outros nós.');
+    if(!r)status.push('Radius is zero. Shape unchanged.');
+    else if(!count&amp;&amp;data.advanced&amp;&amp;!curves)status.push('Enable curved joins to see the result.');
+    else if(!count)status.push('No safe adjustment. Reduce the radius or choose other nodes.');
     else{
-        status.push(amount(count,'canto','cantos')+' em '+amount(ops.length,'forma','formas'));
-        if(limited)status.push((ops.length&gt;1?'Menor raio':'Raio aplicado')+' de '+pt(minR)+' px');
-        if(missed)status.push(amount(missed,'item mantido','itens mantidos'));
+        status.push(amount(count,'corner','corners')+' in '+amount(ops.length,'shape','shapes'));
+        if(limited)status.push((ops.length&gt;1?'Smallest radius':'Applied radius')+': '+pt(minR)+' px');
+        if(missed)status.push(amount(missed,'item unchanged','items unchanged'));
     }
     return {ops,status:status.join('  ·  ')};
 }
 function show(doc,data){
-    const win=Dialog.create('Canto contínuo');
+    const win=Dialog.create('Canto Contínuo');
     win.initialWidth=445;
     const column=win.addColumn();
-    const group=column.addGroup(data.byPoint?'Só nos nós selecionados':'Todos os cantos compatíveis');
+    const group=column.addGroup(data.byPoint?'Selected nodes only':'All compatible corners');
     const choice=Math.min(data.shortEdge*.29,data.extent*.12);
     const first=choice&gt;=5?Math.round(choice):Math.max(.01,Math.round(choice*100)/100);
-    const radius=group.addUnitValueEditor('Raio',UnitType.Pixel,doc.units,first,0,Math.max(1,Math.ceil(data.extent)));
+    const radius=group.addUnitValueEditor('Radius',UnitType.Pixel,doc.units,first,0,Math.max(1,Math.ceil(data.extent)));
     radius.setPrecision(2);radius.showPopupSlider=true;
-    const soft=group.addUnitValueEditor('Suavização (%)',UnitType.Number,UnitType.Number,60,0,100);
+    const soft=group.addUnitValueEditor('Smoothing (%)',UnitType.Number,UnitType.Number,60,0,100);
     soft.setPrecision(0);soft.showPopupSlider=true;
-    const include=data.advanced?group.addCheckBox('Incluir encontros com curvas',false):null;
-    const status=group.addStaticText('','Prévia');
+    const include=data.advanced?group.addCheckBox('Include curved joins',false):null;
+    const status=group.addStaticText('','Preview');
     status.isFullWidth=true;
-    group.addStaticText('','O original ficará oculto no painel Camadas.').isFullWidth=true;
+    group.addStaticText('','The original will be hidden in the Layers panel.').isFullWidth=true;
     let busy=false,reason='',lastKey='',shown=null;
     const read=()=&gt;[Number(radius.value),Number(soft.value)/100,!!(include&amp;&amp;include.value)];
     const update=()=&gt;{
@@ -672,15 +716,15 @@ function show(doc,data){
             doc.clearPreviews();shown=null;
             const out=compute(data,...input);
             if(out.ops.length){
-                if(doc.executeCommand(compound(doc,out.ops,true),true)===false)throw Error('O Affinity não conseguiu criar a prévia.');
+                if(doc.executeCommand(compound(doc,out.ops,true),true)===false)throw Error('Affinity could not create the preview.');
             }
             status.text=out.status;
             reason='';lastKey=key;shown=out;
             return true;
         }catch(e){
-            reason=String(e.message||e);shown=null;
+            reason=localizedError(e);shown=null;
             doc.clearPreviews();
-            status.text='Prévia indisponível. Nenhuma alteração será aplicada.';
+            status.text='Preview unavailable. No changes will be applied.';
             return true;
         }finally{busy=false}
     };
@@ -695,26 +739,26 @@ function show(doc,data){
         doc.clearPreviews();
     }
     if(!ok)return;
-    if(reason||!shown)throw Error(reason||'Prévia indisponível.');
+    if(reason||!shown)throw Error(reason||'Preview unavailable.');
     if(!shown.ops.length)return;
-    if(doc.executeCommand(compound(doc,shown.ops,false),false)===false)throw Error('Não foi possível concluir. Confira o painel Camadas.');
-    console.log('Canto contínuo '+version+' · '+shown.status);
+    if(doc.executeCommand(compound(doc,shown.ops,false),false)===false)throw Error('Could not finish. Check the Layers panel.');
+    console.log('Canto Contínuo '+version+' · '+shown.status);
 }
 function main(){
     try{
         const doc=Document.current;
-        if(!doc){message(['Abra um documento e selecione uma forma.']);return}
+        if(!doc){message(['Open a document and select a shape.']);return}
         const data=gather(doc);
-        if(!data){message(['Selecione um retângulo ou um desenho com a Caneta.','Para mudar só um canto, selecione o nó com a ferramenta Nó.']);return}
+        if(!data){message(['Select a rectangle or a path drawn with the Pen Tool.','To change one corner only, select it with the Node Tool.']);return}
         if(!data.targets.length){
-            message(data.byPoint?['Escolha um nó com mudança de direção.','Pontas abertas e junções já suaves ficam intactas.']:
-                ['Selecione uma curva com quinas ou um retângulo sem raio.','Use a camada vetorial, fora de máscaras e efeitos.','Se preciso, converta uma cópia da forma em curvas.']);return
+            message(data.byPoint?['Choose a node where the path changes direction.','Open endpoints and smooth joins stay unchanged.']:
+                ['Select a path with corners or an unrounded rectangle.','Use a vector layer without masks or effects.','If needed, convert a copy of the shape to curves.']);return
         }
         show(doc,data);
     }catch(e){
-        const detail=String(e.message||e);
-        console.log('Canto contínuo '+version+' · '+String(e.stack||e));
-        message(['Não consegui concluir o ajuste.',detail.slice(0,64),detail.slice(64,128),'Os detalhes estão no log do Editor de scripts.'].filter(Boolean));
+        const detail=localizedError(e);
+        console.log('Canto Contínuo '+version+' · '+String(e.stack||e));
+        message(['Could not complete the adjustment.',detail.slice(0,64),detail.slice(64,128),'See the Script Editor log for details.'].filter(Boolean));
     }
 }
 main();
@@ -1082,7 +1126,7 @@ function render(){
  $('some').setAttribute('aria-pressed',String(!all));
  picks.forEach((b,i)=>b.setAttribute('aria-pressed',String(selected===i)));
  $('mark').setAttribute('d',vetorSVG(motor,curves));
- $('mark').setAttribute('fill',['#153c39','#153c39','#494c99','#946027'][selected]);
+ $('mark').setAttribute('fill',['#0060F4','#0060F4','#5092EF','#1B65C4'][selected]);
  $('original').setAttribute('d',vetorSVG(motor,f.raw));
  const w=$('plot').clientWidth,h=$('plot').clientHeight;
  const scale=Math.min((w-48)/f.w,(h-48)/f.h);

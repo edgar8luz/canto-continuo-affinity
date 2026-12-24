@@ -1,10 +1,45 @@
+// @id canto-continuo
+// @title Canto Contínuo - Corner Smoothing
+// @description Adjust radius and corner smoothing independently on vector shapes or selected nodes, with live preview.
+// @author edgar8luz
+// @version 0.2.2
+// @updated 2026-12-24
+// @affinity 3.3.4
+// @changelog Added an English dialog and retained the Portuguese edition. Geometry unchanged.
+// @changelog Updated the artwork and guides with a blue palette.
+// @homepage https://github.com/edgar8luz/canto-continuo-affinity
+// @github https://github.com/edgar8luz/canto-continuo-affinity
+// @tags vector, corners, design, utility
 /*
- * Canto Contínuo 0.2.1 beta · Affinity 3.3.4 · edgar8luz
+ * Canto Contínuo 0.2.2 beta · Affinity 3.3.4 · edgar8luz
  * SPDX-License-Identifier: MIT
  * Salve no Editor de scripts em CommonJS, com “Executar como módulo” desativado.
  * Não exige permissões de rede, arquivos, IA ou geração dinâmica de código.
  * A geometria vem das curvas do documento. O resultado é uma cópia vetorial.
  */
+/*
+MIT License
+
+Copyright (c) 2026 edgar8luz
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
 'use strict';
 (function(){
 const {Document}=require('/document.js');
@@ -330,7 +365,7 @@ function motorDeCantos(){
 }
 
 const engine=motorDeCantos();
-const version='0.2.1';
+const version='0.2.2';
 const enumValue=e=>e!=null&&e.value!==undefined?e.value:e;
 const xy=p=>[Number(p.x),Number(p.y)];
 const pt=v=>Number(v.toFixed(2)).toString().replace('.',',');
